@@ -1064,6 +1064,7 @@ export function secretRoutes(db: Db, deps: SecretRoutesDeps = {}) {
       description: req.body.description,
       externalRef: req.body.externalRef,
       providerMetadata: req.body.providerMetadata,
+      requiresUseApproval: req.body.requiresUseApproval,
     });
 
     if (!updated) {
@@ -1078,7 +1079,12 @@ export function secretRoutes(db: Db, deps: SecretRoutesDeps = {}) {
       action: "secret.updated",
       entityType: "secret",
       entityId: updated.id,
-      details: { name: updated.name },
+      details: {
+        name: updated.name,
+        ...(typeof req.body.requiresUseApproval === "boolean"
+          ? { requiresUseApproval: req.body.requiresUseApproval }
+          : {}),
+      },
     });
 
     res.json(updated);

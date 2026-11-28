@@ -69,6 +69,11 @@ export interface CompanySecret {
   providerMetadata: Record<string, unknown> | null;
   latestVersion: number;
   description: string | null;
+  /**
+   * Each agent run that resolves this secret needs a board-approved
+   * `secret_use` approval. Absent means false.
+   */
+  requiresUseApproval?: boolean;
   lastResolvedAt: Date | null;
   lastRotatedAt: Date | null;
   deletedAt: Date | null;

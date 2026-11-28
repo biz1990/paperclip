@@ -11,6 +11,7 @@ import { resolveCodexAuthCacheDir, withAccountHomeSecretMutationLock } from "@pa
 import {
   activityLog,
   agents,
+  approvals,
   companies,
   companyMemberships,
   companySecretBindings,
@@ -170,6 +171,7 @@ describeEmbeddedPostgres("secretService", () => {
     await db.delete(userSecretDefinitions);
     await db.delete(companySecretProviderConfigs);
     await db.delete(companyMemberships);
+    await db.delete(approvals);
     await db.delete(heartbeatRuns);
     await db.delete(agents);
     await db.delete(companies);
@@ -1563,6 +1565,65 @@ describeEmbeddedPostgres("secretService", () => {
     expect(events).toHaveLength(2);
     expect(events.map((event) => event.outcome).sort()).toEqual(["failure", "success"]);
     expect(JSON.stringify(events)).not.toContain("runtime-secret");
+  });
+
+  it("admits one agent run per board approval for a secret that requires approval per use", async () => {
+    const companyId = await seedCompany();
+    const svc = secretService(db);
+    const { agentId, heartbeatRunId } = await seedAgentRun(companyId);
+    const secret = await svc.create(companyId, {
+      name: `guarded-${randomUUID()}`,
+      provider: "local_encrypted",
+      value: "guarded-secret",
+    });
+    await svc.update(secret.id, { requiresUseApproval: true });
+    const env = { DB_PASSWORD: { type: "secret_ref" as const, secretId: secret.id, version: "latest" as const } };
+    await svc.syncEnvBindingsForTarget(companyId, { targetType: "agent", targetId: agentId }, env);
+    const runContext = (runId: string) => ({
+      consumerType: "agent" as const,
+      consumerId: agentId,
+      actorType: "agent" as const,
+      actorId: agentId,
+      heartbeatRunId: runId,
+    });
+
+    await expect(svc.resolveEnvBindings(companyId, env, runContext(heartbeatRunId))).rejects.toMatchObject({
+      status: 403,
+      details: { code: "secret_use_approval_required" },
+    });
+    const pending = await db.select().from(approvals).where(eq(approvals.companyId, companyId));
+    expect(pending).toHaveLength(1);
+    expect(pending[0]).toMatchObject({ type: "secret_use", status: "pending", requestedByAgentId: agentId });
+    expect(pending[0].payload).toMatchObject({ secretId: secret.id, agentId, issueId: null });
+
+    // A retry before the board decides reuses the same request.
+    await expect(svc.resolveEnvBindings(companyId, env, runContext(heartbeatRunId))).rejects.toMatchObject({
+      details: { approvalId: pending[0].id },
+    });
+
+    await db.update(approvals).set({ status: "approved", decidedAt: new Date() }).where(eq(approvals.id, pending[0].id));
+    const first = await svc.resolveEnvBindings(companyId, env, runContext(heartbeatRunId));
+    expect(first.env.DB_PASSWORD).toBe("guarded-secret");
+    // The same run reads it again without a second approval.
+    const again = await svc.resolveEnvBindings(companyId, env, runContext(heartbeatRunId));
+    expect(again.env.DB_PASSWORD).toBe("guarded-secret");
+
+    // The next run asks again.
+    const nextRun = await seedAgentRun(companyId);
+    await svc.syncEnvBindingsForTarget(companyId, { targetType: "agent", targetId: nextRun.agentId }, env);
+    await expect(svc.resolveEnvBindings(companyId, env, {
+      ...runContext(nextRun.heartbeatRunId), consumerId: nextRun.agentId, actorId: nextRun.agentId,
+    })).rejects.toMatchObject({ details: { code: "secret_use_approval_required" } });
+
+    const all = await db.select().from(approvals).where(eq(approvals.companyId, companyId));
+    expect(all.find((row) => row.id === pending[0].id)?.payload).toMatchObject({ consumedByRunId: heartbeatRunId });
+    expect(all.filter((row) => row.status === "pending")).toHaveLength(1);
+
+    // Board reads are never gated.
+    const boardRead = await svc.resolveEnvBindings(companyId, env, {
+      consumerType: "agent", consumerId: agentId, actorType: "user", actorId: "board-user",
+    });
+    expect(boardRead.env.DB_PASSWORD).toBe("guarded-secret");
   });
 
   it("collects declared secret refs that have no binding without resolving values", async () => {

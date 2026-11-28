@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-28T02:32:00.258Z",
+  "generatedAt": "2026-11-28T02:50:18.207Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -692,8 +692,8 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 4999,
-          "sha256": "8d396c60f5d2062b55367dc2d6db36f14349790684e129a6b4cfcf17d3f6ab32"
+          "sizeBytes": 5132,
+          "sha256": "5cd7a19b19afaf3d986e915d56a00c1decd078125c07cf393e0dfcc6ab999cf3"
         },
         {
           "path": "agents/account-lead/AGENTS.md",
@@ -776,7 +776,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:12a71b7302e7b3e3707feeb11116ce0b89565bd38fbbe2fa3bdcb48ac02f3e53"
+      "contentHash": "sha256:7d56d56911a0ec0bfc7bc98a6b38739beafb2a3384ae0d2e075e02f795b858de"
     }
   ]
 }

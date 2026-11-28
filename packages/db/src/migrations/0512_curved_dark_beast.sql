@@ -1,0 +1,1 @@
+ALTER TABLE "company_secrets" ADD COLUMN "requires_use_approval" boolean DEFAULT false NOT NULL;
