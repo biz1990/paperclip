@@ -34,6 +34,7 @@ requiredSkills:
   - paperclipai/bundled/paperclip-operations/summarize-status
   - paperclipai/bundled/software-development/github-pr-workflow
   - paperclipai/bundled/quality/qa-acceptance
+  - paperclipai/optional/quality/uat-acceptance
   - paperclipai/bundled/product/wireframe
   - paperclipai/bundled/docs/doc-maintenance
 ---
@@ -74,6 +75,7 @@ An optional team for an owner who runs a small software services company with AI
 - `summarize-status` keeps the weekly reviews short and actionable for the board.
 - `github-pr-workflow` keeps application and systems changes reviewable.
 - `qa-acceptance` gives the UX team a structured pass or fail format with evidence.
+- `uat-acceptance` lets the UX lead and the UAT tester try each build in a real browser with Playwright, attach screenshots, and post a verdict against the client's description.
 - `wireframe` lets the UX lead sketch screens when a request is unclear.
 - `doc-maintenance` keeps client-facing docs aligned with what shipped.
 
