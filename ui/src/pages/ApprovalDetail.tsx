@@ -19,6 +19,7 @@ import type { ApprovalComment } from "@paperclipai/shared";
 import { MarkdownBody } from "../components/MarkdownBody";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { useDecisionReasonRequired } from "../hooks/useDecisionReasonRequired";
 
 export function ApprovalDetail() {
   const { approvalId } = useParams<{ approvalId: string }>();
@@ -28,6 +29,7 @@ export function ApprovalDetail() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const [commentBody, setCommentBody] = useState("");
+  const [decisionNote, setDecisionNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [showRawPayload, setShowRawPayload] = useState(false);
 
@@ -37,6 +39,9 @@ export function ApprovalDetail() {
     enabled: !!approvalId,
   });
   const resolvedCompanyId = approval?.companyId ?? selectedCompanyId;
+  const decisionReasonRequired = useDecisionReasonRequired(resolvedCompanyId);
+  const trimmedDecisionNote = decisionNote.trim();
+  const decisionReasonMissing = decisionReasonRequired && trimmedDecisionNote.length === 0;
 
   const { data: comments } = useQuery({
     queryKey: queryKeys.approvals.comments(approvalId!),
@@ -99,7 +104,7 @@ export function ApprovalDetail() {
   });
 
   const rejectMutation = useMutation({
-    mutationFn: () => approvalsApi.reject(approvalId!),
+    mutationFn: () => approvalsApi.reject(approvalId!, trimmedDecisionNote || undefined),
     onSuccess: () => {
       setError(null);
       refresh();
@@ -108,7 +113,7 @@ export function ApprovalDetail() {
   });
 
   const revisionMutation = useMutation({
-    mutationFn: () => approvalsApi.requestRevision(approvalId!),
+    mutationFn: () => approvalsApi.requestRevision(approvalId!, trimmedDecisionNote || undefined),
     onSuccess: () => {
       setError(null);
       refresh();
@@ -264,6 +269,23 @@ export function ApprovalDetail() {
             </p>
           </div>
         )}
+        {isActionable && !isBudgetApproval && (
+          <div className="space-y-1.5">
+            <label htmlFor="approval-decision-note" className="text-xs text-muted-foreground">
+              {decisionReasonRequired
+                ? "Reason (required to reject or request a revision)"
+                : "Decision note (optional)"}
+            </label>
+            <Textarea
+              id="approval-decision-note"
+              data-testid="approval-decision-note"
+              value={decisionNote}
+              onChange={(event) => setDecisionNote(event.target.value)}
+              placeholder="What should the requesting agent change or redo?"
+              rows={3}
+            />
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {isActionable && !isBudgetApproval && (
             <>
@@ -279,7 +301,7 @@ export function ApprovalDetail() {
                 variant="destructive"
                 size="sm"
                 onClick={() => rejectMutation.mutate()}
-                disabled={rejectMutation.isPending}
+                disabled={rejectMutation.isPending || decisionReasonMissing}
               >
                 Reject
               </Button>
@@ -295,7 +317,7 @@ export function ApprovalDetail() {
               size="sm"
               variant="outline"
               onClick={() => revisionMutation.mutate()}
-              disabled={revisionMutation.isPending}
+              disabled={revisionMutation.isPending || decisionReasonMissing}
             >
               Request revision
             </Button>

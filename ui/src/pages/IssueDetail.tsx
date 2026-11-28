@@ -1,4 +1,5 @@
 import { createUuid } from "@/lib/uuid";
+import { useDecisionReasonRequired, approvalReasonPath } from "../hooks/useDecisionReasonRequired";
 import { invalidateInteractionRecordViews } from "@/lib/attention-record-views";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { NativeControllerContainmentRecovery } from "../components/IssueRecoveryActionCard";
@@ -3509,6 +3510,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     !hasLegacyIssueDetailQuery(location.search)
   ));
   const resolvedCompanyId = issue?.companyId ?? selectedCompanyId;
+  const decisionReasonRequired = useDecisionReasonRequired(resolvedCompanyId);
   const hasLiveConnection = useTaskRunLiveUpdates({ companyId: resolvedCompanyId, issueId: issue?.id ?? issueId, issueQueryRef: issueId ?? "pending", assigneeAgentId: issue?.assigneeAgentId });
   const externalObjectsState = useIssueExternalObjects(conversation && !conversation.issue ? null : issue?.id ?? null);
   // A closed isolated workspace no longer blocks the composer. The server reopens
@@ -9015,6 +9017,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   pendingApprovalAction={pendingApprovalAction}
                   handoffFocusSignal={handoffFocusSignal}
                   onApprovalAction={(approvalId, action) => {
+                    // A required reason is written on the approval page.
+                    if (action === "reject" && decisionReasonRequired) {
+                      navigate(approvalReasonPath(approvalId));
+                      return;
+                    }
                     approvalDecision.mutate({ approvalId, action });
                   }}
                   externalReferences={

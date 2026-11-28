@@ -3564,6 +3564,13 @@
       "when": 1795635927842,
       "tag": "0510_clear_speedball",
       "breakpoints": true
+    },
+    {
+      "idx": 511,
+      "version": "7",
+      "when": 1795831294825,
+      "tag": "0511_thick_blackheart",
+      "breakpoints": true
     }
   ]
 }

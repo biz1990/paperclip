@@ -102,6 +102,16 @@ export function CompanySettings() {
     }
   });
 
+  const decisionReasonMutation = useMutation({
+    mutationFn: (required: boolean) =>
+      companiesApi.update(selectedCompanyId!, {
+        requireDecisionReasonForRejections: required
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
+    }
+  });
+
   // Members populate the default decision owner and budget owner pickers.
   // Ownerless "Needs You" cards route to the default decision owner's "For
   // you" list; clearing it sends them to the claimable Unassigned pool
@@ -433,6 +443,18 @@ export function CompanySettings() {
           fallbackError="Couldn't save the budget owner."
           save={saveBudgetOwner}
         />
+        <ToggleField
+          label="Require a reason to reject or send back"
+          hint="Reject and Request revision need a decision note, so the requesting agent knows what to redo."
+          checked={!!selectedCompany.requireDecisionReasonForRejections}
+          onChange={(v) => decisionReasonMutation.mutate(v)}
+          toggleTestId="company-settings-decision-reason-toggle"
+        />
+        {decisionReasonMutation.isError && (
+          <span className="text-xs text-destructive">
+            {describeError(decisionReasonMutation.error).body}
+          </span>
+        )}
       </div>
 
       {/* Interaction governance. Held to the form column like the sections

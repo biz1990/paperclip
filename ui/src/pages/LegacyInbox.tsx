@@ -1,4 +1,5 @@
 import { companyProjectsQuery } from "@/lib/company-projects-query";
+import { useDecisionReasonRequired, approvalReasonPath } from "../hooks/useDecisionReasonRequired";
 import { describeError } from "../api/errors";
 import { useWarmTaskDetailCode } from "@/hooks/useWarmTaskDetailCode";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -700,6 +701,7 @@ export function Inbox() {
   const { openNewIssue } = useDialogActions();
   const { isMobile } = useSidebar();
   const navigate = useNavigate();
+  const decisionReasonRequired = useDecisionReasonRequired(selectedCompanyId);
   const { pushToast } = useToastActions();
   const location = useLocation();
   const queryClient = useQueryClient();
@@ -2934,7 +2936,7 @@ export function Inbox() {
                           selected={isSelected}
                           requesterName={agentName(item.approval.requestedByAgentId)}
                           onApprove={() => approveMutation.mutate(item.approval.id)}
-                          onReject={() => rejectMutation.mutate(item.approval.id)}
+                          onReject={() => (decisionReasonRequired ? navigate(approvalReasonPath(item.approval.id)) : rejectMutation.mutate(item.approval.id))}
                           isPending={approveMutation.isPending || rejectMutation.isPending}
                           unreadState={nonIssueUnreadState(approvalKey)}
                           onMarkRead={() => handleMarkNonIssueRead(approvalKey)}

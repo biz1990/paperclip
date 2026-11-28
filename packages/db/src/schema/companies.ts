@@ -29,6 +29,11 @@ export const companies = pgTable(
     requireBoardApprovalForNewAgents: boolean("require_board_approval_for_new_agents")
       .notNull()
       .default(false),
+    // When true, a board user must give a reason to reject an approval or to
+    // ask for a revision, so the requesting agent knows what to redo.
+    requireDecisionReasonForRejections: boolean("require_decision_reason_for_rejections")
+      .notNull()
+      .default(false),
     interactionResolverGovernance: jsonb("interaction_resolver_governance")
       .$type<InteractionResolverGovernance>()
       .notNull()

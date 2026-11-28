@@ -52,6 +52,7 @@ import { StalledReviewActions } from "./StalledReviewActions";
 import { readIssueReviewPolicyMetadata } from "../lib/review-policy";
 import { attentionOtherAudienceUserId } from "../lib/attention-close";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { useDecisionReasonRequired } from "../hooks/useDecisionReasonRequired";
 
 // Decision-action buttons: a comfortable tap target when the row is narrow
 // (h-9 / text-sm), shrinking back to the dense pill (h-6 / text-xs) once the
@@ -492,6 +493,7 @@ function CompactDecisionActions({
   const queryClient = useQueryClient();
   const { pushToast } = useToastActions();
   const actions = collectCompactActions(item);
+  const decisionReasonRequired = useDecisionReasonRequired(companyId);
 
   const decision = useMutation<unknown, Error, CompactDecisionAction>({
     mutationFn: (action: CompactDecisionAction) => {
@@ -547,6 +549,11 @@ function CompactDecisionActions({
           onClick={(event) => {
             event.stopPropagation();
             if (item.sourceKind === "issue_thread_interaction" && action === "reject") {
+              onOpen();
+              return;
+            }
+            // A required reason is written in the full resolver, not on a one-click verb.
+            if (item.sourceKind === "approval" && action !== "approve" && decisionReasonRequired) {
               onOpen();
               return;
             }
@@ -840,6 +847,8 @@ export function ApprovalResolver({ item, companyId, toggle, onResolved, shareDra
   // Either view sending disables both.
   const working = approve.isPending ? "accept" : reject.isPending ? "reject" : revise.isPending ? "revise" : sharedDraft.working;
   const pending = working !== null;
+  const decisionReasonRequired = useDecisionReasonRequired(companyId);
+  const decisionReasonMissing = decisionReasonRequired && note.trim().length === 0;
 
   if (presentation === "card") {
     const hire = item.subject.metadata?.type === "hire_agent";
@@ -849,7 +858,13 @@ export function ApprovalResolver({ item, companyId, toggle, onResolved, shareDra
       {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
       <DecisionCardFooter leading={toggle}>
         {onViewDetails ? <Button size="sm" variant="ghost" onClick={onViewDetails}>{hire ? "View configuration" : "View details"}</Button> : null}
-        <Button size="sm" variant="outline" onClick={() => reject.mutate()} disabled={pending}>
+        <Button
+          size="sm"
+          variant="outline"
+          // The card has no note field: a required reason is written in the details view.
+          onClick={() => (decisionReasonRequired && onViewDetails ? onViewDetails() : reject.mutate())}
+          disabled={pending}
+        >
           {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Reject
         </Button>
@@ -869,16 +884,17 @@ export function ApprovalResolver({ item, companyId, toggle, onResolved, shareDra
       <Textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Optional decision note…"
+        placeholder={decisionReasonRequired ? "Reason (required to reject or request a revision)…" : "Optional decision note…"}
+        aria-required={decisionReasonRequired}
         className="min-h-16 text-sm"
         disabled={pending}
       />
       <ResolverFooter toggle={toggle}>
-        <Button size="sm" variant="outline" onClick={() => revise.mutate()} disabled={pending}>
+        <Button size="sm" variant="outline" onClick={() => revise.mutate()} disabled={pending || decisionReasonMissing}>
           {working === "revise" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Request revision
         </Button>
-        <Button size="sm" variant="destructive" onClick={() => reject.mutate()} disabled={pending}>
+        <Button size="sm" variant="destructive" onClick={() => reject.mutate()} disabled={pending || decisionReasonMissing}>
           {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Reject
         </Button>
