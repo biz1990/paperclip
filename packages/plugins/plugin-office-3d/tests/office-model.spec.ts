@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOfficeSnapshot, groupIntoRooms, type OfficeAgentInput } from "../src/office-model.js";
+import { buildOfficeSnapshot, diffSnapshots, groupIntoRooms, type OfficeAgentInput } from "../src/office-model.js";
 
 const agent = (id: string, reportsTo: string | null, extra: Partial<OfficeAgentInput> = {}): OfficeAgentInput => ({
   id,
@@ -86,5 +86,42 @@ describe("office model", () => {
         expect(apartX || apartZ).toBe(true);
       }
     }
+  });
+});
+
+describe("office changes", () => {
+  const base = buildOfficeSnapshot({
+    agents: agency,
+    issues: [{ id: "i1", title: "Build login", identifier: "AG-1", status: "in_progress", assigneeAgentId: "app-developer" }],
+    approvals: [],
+    now: new Date("2026-11-28T00:00:00.000Z"),
+  });
+
+  it("reports nothing for the first snapshot", () => {
+    expect(diffSnapshots(null, base)).toEqual([]);
+  });
+
+  it("reports starts, errors, new requests, and new agents in Vietnamese", () => {
+    const next = buildOfficeSnapshot({
+      agents: [
+        ...agency.map((entry) =>
+          entry.id === "uat-tester" ? { ...entry, status: "running" } : entry.id === "app-developer" ? { ...entry, status: "error" } : entry),
+        agent("new-agent", "ux-lead", { name: "Designer" }),
+      ],
+      issues: [],
+      approvals: [
+        { id: "a1", type: "change_request", status: "pending", requestedByAgentId: "ux-lead" },
+        { id: "a2", type: "budget_override_required", status: "pending", requestedByAgentId: null },
+      ],
+      now: new Date("2026-11-28T00:00:15.000Z"),
+    });
+    const texts = diffSnapshots(base, next).map((change) => [change.kind, change.text]);
+    expect(texts).toEqual(expect.arrayContaining([
+      ["started", "uat-tester bắt đầu làm việc"],
+      ["error", "app-developer gặp lỗi"],
+      ["waiting", "ux-lead mang yêu cầu tới bàn Giám đốc"],
+      ["joined", "Designer vừa vào văn phòng"],
+      ["approval", "1 yêu cầu mới chờ duyệt"],
+    ]));
   });
 });

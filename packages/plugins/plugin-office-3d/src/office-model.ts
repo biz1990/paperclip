@@ -239,3 +239,62 @@ export function buildOfficeSnapshot(input: {
     },
   };
 }
+
+export type OfficeChangeKind = "started" | "finished" | "error" | "paused" | "waiting" | "approval" | "joined";
+
+export interface OfficeChange {
+  key: string;
+  kind: OfficeChangeKind;
+  agentId: string | null;
+  text: string;
+}
+
+const taskName = (agent: OfficeAgent) => {
+  const task = agent.activeTasks[0];
+  if (!task) return null;
+  return task.identifier ? `${task.identifier} ${task.title}` : task.title;
+};
+
+/**
+ * What changed between two refreshes, as short Vietnamese lines for the
+ * page's activity feed. The first snapshot reports nothing.
+ */
+export function diffSnapshots(previous: OfficeSnapshot | null, next: OfficeSnapshot): OfficeChange[] {
+  if (!previous) return [];
+  const before = new Map(previous.agents.map((agent) => [agent.id, agent]));
+  const changes: OfficeChange[] = [];
+  for (const agent of next.agents) {
+    const old = before.get(agent.id);
+    const key = (kind: string) => `${next.generatedAt}:${agent.id}:${kind}`;
+    if (!old) {
+      changes.push({ key: key("joined"), kind: "joined", agentId: agent.id, text: `${agent.name} vừa vào văn phòng` });
+      continue;
+    }
+    if (old.status !== agent.status) {
+      if (agent.status === "running") {
+        const task = taskName(agent);
+        changes.push({ key: key("started"), kind: "started", agentId: agent.id, text: task ? `${agent.name} bắt đầu làm ${task}` : `${agent.name} bắt đầu làm việc` });
+      } else if (agent.status === "error") {
+        changes.push({ key: key("error"), kind: "error", agentId: agent.id, text: `${agent.name} gặp lỗi` });
+      } else if (agent.status === "paused") {
+        changes.push({ key: key("paused"), kind: "paused", agentId: agent.id, text: `${agent.name} tạm dừng` });
+      } else if (old.status === "running") {
+        changes.push({ key: key("finished"), kind: "finished", agentId: agent.id, text: `${agent.name} xong lượt làm việc` });
+      }
+    }
+    if (agent.waitingApprovals > old.waitingApprovals) {
+      changes.push({ key: key("waiting"), kind: "waiting", agentId: agent.id, text: `${agent.name} mang yêu cầu tới bàn Giám đốc` });
+    }
+  }
+  const added = next.director.pendingApprovals - previous.director.pendingApprovals;
+  const fromAgents = changes.filter((change) => change.kind === "waiting").length;
+  if (added > fromAgents) {
+    changes.push({
+      key: `${next.generatedAt}:director:approval`,
+      kind: "approval",
+      agentId: null,
+      text: `${added - fromAgents} yêu cầu mới chờ duyệt`,
+    });
+  }
+  return changes;
+}
