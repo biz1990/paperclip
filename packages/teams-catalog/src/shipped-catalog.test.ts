@@ -107,11 +107,11 @@ describe("shipped teams catalog", () => {
       "software-agency/sales-lead": { role: "general", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
       "software-agency/marketing-lead": { role: "cmo", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
       "software-agency/account-lead": { role: "general", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
-      "software-agency/systems-lead": { role: "devops", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance"] },
-      "software-agency/app-dev-lead": { role: "cto", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance"] },
-      "software-agency/app-developer": { role: "engineer", reportsTo: "app-dev-lead", skills: ["github-pr-workflow", "doc-maintenance"] },
-      "software-agency/ux-lead": { role: "designer", reportsTo: "analysis-lead", skills: ["qa-acceptance", "uat-acceptance", "wireframe", "task-planning"] },
-      "software-agency/uat-tester": { role: "qa", reportsTo: "ux-lead", skills: ["qa-acceptance", "uat-acceptance"] },
+      "software-agency/systems-lead": { role: "devops", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance", "deployment-runbook", "security-review", "code-review"] },
+      "software-agency/app-dev-lead": { role: "cto", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance", "code-review", "security-review", "test-strategy", "api-design"] },
+      "software-agency/app-developer": { role: "engineer", reportsTo: "app-dev-lead", skills: ["github-pr-workflow", "doc-maintenance", "test-strategy", "ui-implementation", "api-design"] },
+      "software-agency/ux-lead": { role: "designer", reportsTo: "analysis-lead", skills: ["qa-acceptance", "uat-acceptance", "wireframe", "task-planning", "ui-implementation"] },
+      "software-agency/uat-tester": { role: "qa", reportsTo: "ux-lead", skills: ["qa-acceptance", "uat-acceptance", "ui-implementation"] },
       "software-agency/change-manager": { role: "pm", reportsTo: "analysis-lead", skills: ["change-request", "task-planning", "issue-triage", "summarize-status"] },
     };
     const observed: Record<string, unknown> = {};

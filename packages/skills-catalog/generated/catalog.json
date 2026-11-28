@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/skills-catalog",
   "packageVersion": "0.3.1",
-  "generatedAt": "2026-11-28T03:06:49.323Z",
+  "generatedAt": "2026-11-28T05:31:34.333Z",
   "skills": [
     {
       "id": "paperclipai:bundled:docs:doc-maintenance",
@@ -522,6 +522,40 @@
       "contentHash": "sha256:642321f40d51e0125df05c6fbace49aeb07ec30392058756909c259c9c5eac6a"
     },
     {
+      "id": "paperclipai:optional:devops:deployment-runbook",
+      "key": "paperclipai/optional/devops/deployment-runbook",
+      "kind": "optional",
+      "category": "devops",
+      "slug": "deployment-runbook",
+      "name": "deployment-runbook",
+      "description": "Ship a release to a client's environment safely. Plan the deploy with a rollback, back up first, get board approval for production, verify with health checks, and record what changed.",
+      "path": "catalog/optional/devops/deployment-runbook",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "devops",
+        "cto"
+      ],
+      "requires": [],
+      "tags": [
+        "deployment",
+        "devops",
+        "rollback",
+        "backups"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1915,
+          "sha256": "f26dac049fcb67e8a8f8632337391cdeccca4469bb8ceb1fe887eb60dba74f9d"
+        }
+      ],
+      "contentHash": "sha256:0b77c654a2d30b5efab0798e6654586fecee694d3221aaf4a11a9f6d2c07943a"
+    },
+    {
       "id": "paperclipai:optional:finance:ramp",
       "key": "paperclipai/optional/finance/ramp",
       "kind": "optional",
@@ -627,6 +661,76 @@
         }
       ],
       "contentHash": "sha256:429f94df398a0697042b5bbe4755b1ff1a230aa5f41d99118ad37493ac65d21c"
+    },
+    {
+      "id": "paperclipai:optional:product:ui-implementation",
+      "key": "paperclipai/optional/product/ui-implementation",
+      "kind": "optional",
+      "category": "product",
+      "slug": "ui-implementation",
+      "name": "ui-implementation",
+      "description": "Build or review a user interface that matches the design and works for every user. Layout from the design, responsive breakpoints, states (loading, empty, error), accessibility to WCAG 2.2 AA, and Vietnamese or other text that fits.",
+      "path": "catalog/optional/product/ui-implementation",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "designer",
+        "engineer",
+        "qa"
+      ],
+      "requires": [],
+      "tags": [
+        "ui",
+        "frontend",
+        "accessibility",
+        "responsive"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 2435,
+          "sha256": "0294a69de728fdc73887e1997e60574775d178e23a3dd792ad1a824b2db22fe9"
+        }
+      ],
+      "contentHash": "sha256:ea74ed4b1f79d5fed183d790473cfe7e9903889e80fec17cba98d87054f86166"
+    },
+    {
+      "id": "paperclipai:optional:quality:test-strategy",
+      "key": "paperclipai/optional/quality/test-strategy",
+      "kind": "optional",
+      "category": "quality",
+      "slug": "test-strategy",
+      "name": "test-strategy",
+      "description": "Decide what to test and write tests that catch real bugs. Plan unit, integration, and end-to-end coverage for a feature from its acceptance criteria, write the tests, and prove a bug fix with a test that fails first.",
+      "path": "catalog/optional/quality/test-strategy",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "engineer",
+        "qa",
+        "cto"
+      ],
+      "requires": [],
+      "tags": [
+        "testing",
+        "tdd",
+        "quality",
+        "regression"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 2125,
+          "sha256": "a22497238a02e0238a25e1a1ab7bae48c4572049e90ebebc0be8a6efdabd928c"
+        }
+      ],
+      "contentHash": "sha256:c3427669f15b7feea37226e5a483887a131f9f44ca3768e9dea513c3eab3bbca"
     },
     {
       "id": "paperclipai:optional:quality:uat-acceptance",
@@ -1183,6 +1287,110 @@
         "path": "skills/last30days",
         "url": "https://github.com/mvanhorn/last30days-skill/tree/v3.3.0/skills/last30days"
       }
+    },
+    {
+      "id": "paperclipai:optional:security:security-review",
+      "key": "paperclipai/optional/security/security-review",
+      "kind": "optional",
+      "category": "security",
+      "slug": "security-review",
+      "name": "security-review",
+      "description": "Check a change, a feature, or a client system for security problems before it ships. Covers input handling, auth and access, secrets, data protection, dependencies, and infrastructure, and reports findings by severity with a fix for each.",
+      "path": "catalog/optional/security/security-review",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cto",
+        "devops",
+        "engineer",
+        "qa"
+      ],
+      "requires": [],
+      "tags": [
+        "security",
+        "owasp",
+        "secrets",
+        "dependencies"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 3145,
+          "sha256": "7ba22d744190253da1f234cacc2349b25fed35d0e74eaa1d3b3d4ef84d9ec676"
+        }
+      ],
+      "contentHash": "sha256:3f6180a9e89ea4447298a1a47f2a8dd25dbd47c0fe1e10fb4a3db5228901a8f9"
+    },
+    {
+      "id": "paperclipai:optional:software-development:api-design",
+      "key": "paperclipai/optional/software-development/api-design",
+      "kind": "optional",
+      "category": "software-development",
+      "slug": "api-design",
+      "name": "api-design",
+      "description": "Design or change an HTTP API that clients can rely on. Resources and verbs, request and response shapes, validation, errors, pagination, auth, versioning, and an example per endpoint, written down before the code.",
+      "path": "catalog/optional/software-development/api-design",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cto",
+        "engineer"
+      ],
+      "requires": [],
+      "tags": [
+        "api",
+        "rest",
+        "design",
+        "contracts"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 2326,
+          "sha256": "c8557c998707fcc4e27688959c6bac3e551e558315298288425a2c06312c2c2c"
+        }
+      ],
+      "contentHash": "sha256:7ec8c0f7a48a9239cc358e2036cee215161ad01b3e881a9a21f620564cb99ee5"
+    },
+    {
+      "id": "paperclipai:optional:software-development:code-review",
+      "key": "paperclipai/optional/software-development/code-review",
+      "kind": "optional",
+      "category": "software-development",
+      "slug": "code-review",
+      "name": "code-review",
+      "description": "Review a pull request as a senior engineer. Check that it does what the task asked, then correctness, tests, security, data changes, and readability, and leave blocking and non-blocking comments a developer can act on.",
+      "path": "catalog/optional/software-development/code-review",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cto",
+        "engineer",
+        "devops"
+      ],
+      "requires": [],
+      "tags": [
+        "code-review",
+        "pull-requests",
+        "quality"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 2715,
+          "sha256": "315ed1b00923ad311bd987f0ad015b263c68469484ab7ad0117228656b0bf633"
+        }
+      ],
+      "contentHash": "sha256:68146f37eff3c88dedd82f2dfd2b37b88cea34d7e2f09857f7d289bb27e4b916"
     },
     {
       "id": "paperclipai:optional:software-development:prepare-mcp-integration",

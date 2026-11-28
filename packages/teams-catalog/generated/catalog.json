@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-28T03:06:56.660Z",
+  "generatedAt": "2026-11-28T05:31:48.956Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -565,7 +565,7 @@
         "tasks": 0,
         "routines": 2,
         "localSkills": 0,
-        "catalogSkills": 9,
+        "catalogSkills": 15,
         "externalSkillSources": 0
       },
       "rootAgentSlugs": [
@@ -589,6 +589,17 @@
       "requiredSkills": [
         {
           "type": "catalog",
+          "ref": "api-design",
+          "agentSlugs": [
+            "app-dev-lead",
+            "app-developer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:software-development:api-design",
+          "catalogSkillKey": "paperclipai/optional/software-development/api-design"
+        },
+        {
+          "type": "catalog",
           "ref": "change-request",
           "agentSlugs": [
             "analysis-lead",
@@ -597,6 +608,27 @@
           "resolved": true,
           "catalogSkillId": "paperclipai:optional:product:change-request",
           "catalogSkillKey": "paperclipai/optional/product/change-request"
+        },
+        {
+          "type": "catalog",
+          "ref": "code-review",
+          "agentSlugs": [
+            "app-dev-lead",
+            "systems-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:software-development:code-review",
+          "catalogSkillKey": "paperclipai/optional/software-development/code-review"
+        },
+        {
+          "type": "catalog",
+          "ref": "deployment-runbook",
+          "agentSlugs": [
+            "systems-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:devops:deployment-runbook",
+          "catalogSkillKey": "paperclipai/optional/devops/deployment-runbook"
         },
         {
           "type": "catalog",
@@ -646,6 +678,17 @@
         },
         {
           "type": "catalog",
+          "ref": "security-review",
+          "agentSlugs": [
+            "app-dev-lead",
+            "systems-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:security:security-review",
+          "catalogSkillKey": "paperclipai/optional/security/security-review"
+        },
+        {
+          "type": "catalog",
           "ref": "summarize-status",
           "agentSlugs": [
             "account-lead",
@@ -677,6 +720,17 @@
         },
         {
           "type": "catalog",
+          "ref": "test-strategy",
+          "agentSlugs": [
+            "app-dev-lead",
+            "app-developer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:quality:test-strategy",
+          "catalogSkillKey": "paperclipai/optional/quality/test-strategy"
+        },
+        {
+          "type": "catalog",
           "ref": "uat-acceptance",
           "agentSlugs": [
             "uat-tester",
@@ -685,6 +739,18 @@
           "resolved": true,
           "catalogSkillId": "paperclipai:optional:quality:uat-acceptance",
           "catalogSkillKey": "paperclipai/optional/quality/uat-acceptance"
+        },
+        {
+          "type": "catalog",
+          "ref": "ui-implementation",
+          "agentSlugs": [
+            "app-developer",
+            "uat-tester",
+            "ux-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:product:ui-implementation",
+          "catalogSkillKey": "paperclipai/optional/product/ui-implementation"
         },
         {
           "type": "catalog",
@@ -703,8 +769,8 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 5370,
-          "sha256": "826323979e696c800531ecd0634c8e43ce697f0f986eafedf4b06f2417bace5f"
+          "sizeBytes": 6158,
+          "sha256": "388f9b02e498b3f531afeb126e3b64c377802814f5b460b2a56f035bae9eb15f"
         },
         {
           "path": "agents/account-lead/AGENTS.md",
@@ -721,14 +787,14 @@
         {
           "path": "agents/app-dev-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 600,
-          "sha256": "d971c3163af4f354f027fcb11724bcf51c7302e65f506c71b21202ea079e37bc"
+          "sizeBytes": 669,
+          "sha256": "b62ac3a45128095dc48878d353e545d113ee1e3e9900ae2b2a709549f0d14672"
         },
         {
           "path": "agents/app-developer/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 485,
-          "sha256": "6e360460ebf213a944f30231b6737a785ea493cbb4ca364f6d8746ca8e534a4f"
+          "sizeBytes": 540,
+          "sha256": "2bc8bc256be0f5b7490d0bd911dba8f7ee6c2dc4effa7c7cbfd4e8ea0b3b62c1"
         },
         {
           "path": "agents/change-manager/AGENTS.md",
@@ -751,20 +817,20 @@
         {
           "path": "agents/systems-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 622,
-          "sha256": "ce6028e1fa36e8209d75a04145fbec3d82b9d664c56a4d178f3699a2d45fd06c"
+          "sizeBytes": 681,
+          "sha256": "4dcd994a8434668bf95848df9a2e91b7294d9d9325ee0b6cad7ef30084985d07"
         },
         {
           "path": "agents/uat-tester/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 643,
-          "sha256": "593b9925486342c8c4c9262c8613236475700966856a6f66fc46424bb37e34f3"
+          "sizeBytes": 665,
+          "sha256": "88ad1ad6a9a446584c25568f243b3262c48139ce039aa91da4eae95b3f6ea1b3"
         },
         {
           "path": "agents/ux-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 755,
-          "sha256": "aeeebbc632621093b723c5fef94779db30b311711dfdfe9b7c6bba4c900a9362"
+          "sizeBytes": 777,
+          "sha256": "100c2f0d5e6d4457919769271cf1671448b1988b83e64ebae386572194a80b95"
         },
         {
           "path": "projects/client-delivery/PROJECT.md",
@@ -787,7 +853,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:5adf84f410e67a39982b8d53d24c8fc08582e5cd25e8c2caf4d0ac22fe50e29b"
+      "contentHash": "sha256:a763c4058274bda6263eb37b81c2f0669d8462fc966dd6c087bea66d3cf32833"
     }
   ]
 }
