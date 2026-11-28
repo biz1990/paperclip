@@ -23,6 +23,7 @@ const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/content/simplified-english",
   "paperclipai/optional/finance/ramp",
   "paperclipai/optional/product/design-critique",
+  "paperclipai/optional/quality/uat-acceptance",
   "paperclipai/optional/research/last30days",
   "paperclipai/optional/software-development/prepare-mcp-integration",
 ];

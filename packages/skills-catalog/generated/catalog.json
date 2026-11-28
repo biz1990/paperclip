@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/skills-catalog",
   "packageVersion": "0.3.1",
-  "generatedAt": "2026-11-09T20:56:52.178Z",
+  "generatedAt": "2026-11-28T02:31:45.550Z",
   "skills": [
     {
       "id": "paperclipai:bundled:docs:doc-maintenance",
@@ -592,6 +592,41 @@
         }
       ],
       "contentHash": "sha256:429f94df398a0697042b5bbe4755b1ff1a230aa5f41d99118ad37493ac65d21c"
+    },
+    {
+      "id": "paperclipai:optional:quality:uat-acceptance",
+      "key": "paperclipai/optional/quality/uat-acceptance",
+      "kind": "optional",
+      "category": "quality",
+      "slug": "uat-acceptance",
+      "name": "uat-acceptance",
+      "description": "Run user acceptance testing (UAT) on a client build in a real browser with Playwright. Check it against the client's own description, attach screenshots as evidence, and return a pass or fail verdict with feedback a developer can act on.",
+      "path": "catalog/optional/quality/uat-acceptance",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "qa",
+        "designer"
+      ],
+      "requires": [],
+      "tags": [
+        "uat",
+        "acceptance",
+        "playwright",
+        "browser",
+        "evidence"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 5373,
+          "sha256": "790f7b371ccb95f73635992079ef19ba8a4a988e67269e40be66b13ceeab049d"
+        }
+      ],
+      "contentHash": "sha256:9b8eb8e6a142b3789f041d2f0ccdc2ecb09cea4c7e8ea98efe0783fbbfa53bf4"
     },
     {
       "id": "paperclipai:optional:research:last30days",
