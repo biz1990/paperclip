@@ -1,4 +1,4 @@
-import { UserPlus, Lightbulb, ShieldAlert, ShieldCheck, KeyRound } from "lucide-react";
+import { UserPlus, Lightbulb, ShieldAlert, ShieldCheck, KeyRound, GitPullRequestArrow } from "lucide-react";
 import { MarkdownBody } from "./MarkdownBody";
 import { formatCents } from "../lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
@@ -10,6 +10,7 @@ export const typeLabel: Record<string, string> = {
   budget_override_required: "Budget Override",
   request_board_approval: "Board Approval",
   secret_use: "Secret Use",
+  change_request: "Change Request",
 };
 
 function firstNonEmptyString(...values: unknown[]): string | null {
@@ -46,6 +47,7 @@ export const typeIcon: Record<string, typeof UserPlus> = {
   budget_override_required: ShieldAlert,
   request_board_approval: ShieldCheck,
   secret_use: KeyRound,
+  change_request: GitPullRequestArrow,
 };
 
 export const defaultTypeIcon = ShieldCheck;
@@ -258,6 +260,69 @@ function SecretUsePayload({ payload }: { payload: Record<string, unknown> }) {
   );
 }
 
+const CHANGE_KIND_LABELS: Record<string, string> = { add: "Add", remove: "Remove", modify: "Change" };
+
+/** A client's mid-project change: what changes, its impact, and the new plan. */
+function ChangeRequestPayload({ payload, hideTitle }: { payload: Record<string, unknown>; hideTitle?: boolean }) {
+  const title = firstNonEmptyString(payload.title);
+  const summary = firstNonEmptyString(payload.summary);
+  const scopeImpact = firstNonEmptyString(payload.scopeImpact);
+  const changeKind = firstNonEmptyString(payload.changeKind);
+  const effortHours = typeof payload.effortHours === "number" ? payload.effortHours : null;
+  const costCents = typeof payload.costCents === "number" ? payload.costCents : null;
+  const currency = firstNonEmptyString(payload.currency) ?? "USD";
+  const currentDueDate = firstNonEmptyString(payload.currentDueDate);
+  const proposedDueDate = firstNonEmptyString(payload.proposedDueDate);
+  const affected = Array.isArray(payload.affectedIssueIds) ? payload.affectedIssueIds.length : 0;
+  const risks = Array.isArray(payload.risks)
+    ? payload.risks.filter((risk): risk is string => typeof risk === "string" && risk.trim().length > 0)
+    : [];
+  const label = "text-(length:--text-micro) font-medium uppercase tracking-(--tracking-label) text-muted-foreground";
+  return (
+    <div className="mt-4 space-y-3.5 text-sm">
+      {title && !hideTitle && <p className="font-medium leading-6 text-foreground">{title}</p>}
+      <div className="space-y-1.5">
+        <PayloadField label="Change" value={changeKind ? CHANGE_KIND_LABELS[changeKind] ?? changeKind : null} />
+        <PayloadField label="Requested by" value={firstNonEmptyString(payload.requestedBy)} />
+        <PayloadField label="Effort" value={effortHours !== null ? `${effortHours} h` : null} />
+        <PayloadField label="Extra cost" value={costCents !== null ? formatCents(costCents, currency) : null} />
+        <PayloadField
+          label="Due date"
+          value={proposedDueDate ? (currentDueDate ? `${currentDueDate} → ${proposedDueDate}` : proposedDueDate) : null}
+        />
+        <PayloadField label="Tasks hit" value={affected > 0 ? String(affected) : null} />
+      </div>
+      {summary && (
+        <div className="space-y-1">
+          <p className={label}>What the client asks</p>
+          <MarkdownBody className="leading-6 text-foreground/90">{summary}</MarkdownBody>
+        </div>
+      )}
+      {scopeImpact && (
+        <div className="rounded-lg border border-border/60 bg-background/60 px-3.5 py-3">
+          <p className={label}>Impact on scope</p>
+          <MarkdownBody className="mt-1 leading-6 text-foreground">{scopeImpact}</MarkdownBody>
+        </div>
+      )}
+      {risks.length > 0 && (
+        <div className="space-y-1.5">
+          <p className={label}>Risks</p>
+          <ul className="space-y-1 text-sm text-muted-foreground">
+            {risks.map((risk, index) => (
+              <li key={`${index}-${risk}`}>
+                <MarkdownBody className="leading-6">{risk}</MarkdownBody>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Approve after the client agrees. The team then saves a new version of the requirements and replans.
+      </p>
+    </div>
+  );
+}
+
 export function ApprovalPayloadRenderer({
   type,
   payload,
@@ -270,6 +335,7 @@ export function ApprovalPayloadRenderer({
   if (type === "hire_agent") return <HireAgentPayload payload={payload} />;
   if (type === "budget_override_required") return <BudgetOverridePayload payload={payload} />;
   if (type === "secret_use") return <SecretUsePayload payload={payload} />;
+  if (type === "change_request") return <ChangeRequestPayload payload={payload} hideTitle={hidePrimaryTitle} />;
   if (type === "request_board_approval") {
     return <BoardApprovalPayload payload={payload} hideTitle={hidePrimaryTitle} />;
   }

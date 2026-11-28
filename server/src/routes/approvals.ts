@@ -4,6 +4,7 @@ import { heartbeatRuns, type Db } from "@paperclipai/db";
 import {
   addApprovalCommentSchema,
   cancelApprovalSchema,
+  changeRequestPayloadSchema,
   createApprovalSchema,
   requestApprovalRevisionSchema,
   resolveApprovalSchema,
@@ -405,6 +406,22 @@ export function approvalRoutes(
       : [];
     const uniqueIssueIds = Array.from(new Set(issueIds));
     const { issueIds: _issueIds, ...approvalInput } = req.body;
+    // The secret gate opens secret_use approvals itself; nobody files them by hand.
+    if (approvalInput.type === "secret_use") {
+      throw unprocessable("Secret use approvals are opened by Paperclip when an agent run reads a marked secret", {
+        code: "approval_type_server_only",
+      });
+    }
+    if (approvalInput.type === "change_request") {
+      const parsed = changeRequestPayloadSchema.safeParse(approvalInput.payload);
+      if (!parsed.success) {
+        throw unprocessable("Invalid change request payload", {
+          code: "change_request_payload_invalid",
+          issues: parsed.error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })),
+        });
+      }
+      approvalInput.payload = parsed.data;
+    }
     const normalizedPayload =
       approvalInput.type === "hire_agent"
         ? await secretsSvc.normalizeHireApprovalPayloadForPersistence(

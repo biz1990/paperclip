@@ -22,6 +22,7 @@ const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/content/release-announcement",
   "paperclipai/optional/content/simplified-english",
   "paperclipai/optional/finance/ramp",
+  "paperclipai/optional/product/change-request",
   "paperclipai/optional/product/design-critique",
   "paperclipai/optional/quality/uat-acceptance",
   "paperclipai/optional/research/last30days",

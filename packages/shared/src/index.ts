@@ -2353,6 +2353,8 @@ export {
   applyOnboardingSeedSchema,
   type ApplyOnboardingSeed,
   createApprovalSchema,
+  changeRequestPayloadSchema,
+  type ChangeRequestPayload,
   upsertBudgetPolicySchema,
   resolveBudgetIncidentSchema,
   resolveApprovalSchema,

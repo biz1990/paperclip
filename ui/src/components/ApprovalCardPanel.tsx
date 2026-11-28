@@ -19,6 +19,7 @@ const APPROVAL_KIND_LABELS: Record<string, string> = {
   approve_ceo_strategy: "Strategy approval",
   budget_override_required: "Budget override request",
   secret_use: "Secret use request",
+  change_request: "Client change request",
 };
 
 const wholeDollars =(cents: number) => formatCents(cents).replace(/\.00$/, "");

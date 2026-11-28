@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/skills-catalog",
   "packageVersion": "0.3.1",
-  "generatedAt": "2026-11-28T02:31:45.550Z",
+  "generatedAt": "2026-11-28T03:06:49.323Z",
   "skills": [
     {
       "id": "paperclipai:bundled:docs:doc-maintenance",
@@ -557,6 +557,41 @@
         }
       ],
       "contentHash": "sha256:276d85e98a4732f278204e26438aa95fde158dd2d15c1e427c4c7c7d492e769d"
+    },
+    {
+      "id": "paperclipai:optional:product:change-request",
+      "key": "paperclipai/optional/product/change-request",
+      "kind": "optional",
+      "category": "product",
+      "slug": "change-request",
+      "name": "change-request",
+      "description": "Handle a client's request to add, remove, or change features or UI after work started. Assess scope, effort, cost, and dates, file a change_request approval for the board, and after approval save a new version of the requirements and replan.",
+      "path": "catalog/optional/product/change-request",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "pm",
+        "general"
+      ],
+      "requires": [],
+      "tags": [
+        "change-management",
+        "scope",
+        "requirements",
+        "approvals",
+        "client-delivery"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 4731,
+          "sha256": "82249ab36b5c193df9842359e99844ff1d71487a5417f3b61d5758ec491c7a4d"
+        }
+      ],
+      "contentHash": "sha256:9ad83a499361f9ef5c119bac80b6b88d24454ecfd8d022599c2d7cd38085d778"
     },
     {
       "id": "paperclipai:optional:product:design-critique",

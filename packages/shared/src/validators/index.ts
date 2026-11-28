@@ -689,11 +689,13 @@ export {
 
 export {
   createApprovalSchema,
+  changeRequestPayloadSchema,
   resolveApprovalSchema,
   requestApprovalRevisionSchema,
   cancelApprovalSchema,
   resubmitApprovalSchema,
   addApprovalCommentSchema,
+  type ChangeRequestPayload,
   type CreateApproval,
   type ResolveApproval,
   type RequestApprovalRevision,
