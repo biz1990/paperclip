@@ -71,6 +71,7 @@ import {
   toolProfiles,
 } from "@paperclipai/db";
 import { HttpError } from "../../errors.js";
+import { SECRET_USE_APPROVAL_REQUIRED_CODE } from "../secret-use-approval.js";
 import { isAiConnectionIncompatible } from "../ai-connection-runtime.js";
 import { ReviewedChatBindingNotReadyError, type ReviewedChatBindingDenialReason } from "../reviewed-chat-binding-diagnostics.js";
 import { filterResolvedGitHubConnectionsForRun } from "../git-credentials.js";
@@ -163,6 +164,31 @@ export class ConfigurationIncompleteFailure extends Error {
     this.name = "ConfigurationIncompleteFailure";
     this.resultJson = resultJson;
   }
+}
+
+/**
+ * A secret marked for per-use approval refused this run's read and opened a
+ * `secret_use` approval. The run stops as a named configuration blocker that
+ * points at the approval; approving it wakes the agent on the task again.
+ */
+export function classifySecretUseApprovalFailure(
+  error: unknown,
+  context: { companyId: string; agentId: string; issueId: string | null },
+): unknown {
+  if (!(error instanceof HttpError)) return error;
+  const details = error.details as { code?: unknown; approvalId?: unknown } | undefined;
+  if (details?.code !== SECRET_USE_APPROVAL_REQUIRED_CODE || typeof details.approvalId !== "string") return error;
+  return new ConfigurationIncompleteFailure(`configuration incomplete: ${error.message}`, {
+    configurationIncomplete: {
+      reason: SECRET_USE_APPROVAL_REQUIRED_CODE,
+      companyId: context.companyId,
+      agentId: context.agentId,
+      issueId: context.issueId,
+      approvalId: details.approvalId,
+      actionUrl: `/approvals/${details.approvalId}`,
+      missingBindings: [],
+    },
+  });
 }
 
 export function classifyManagedProjectAuthFailure(error: unknown, agentId: string): unknown {

@@ -1381,6 +1381,22 @@ export function Secrets() {
     },
   });
 
+  const useApprovalMutation = useMutation({
+    mutationFn: ({ id, requiresUseApproval }: { id: string; requiresUseApproval: boolean }) =>
+      secretsApi.update(id, { requiresUseApproval }),
+    onSuccess: (updated) => {
+      pushToast({
+        title: updated.requiresUseApproval ? "Each agent use now needs approval" : "Agent use no longer needs approval",
+        body: updated.name,
+        tone: "info",
+      });
+      invalidateAll([updated.id]);
+    },
+    onError: (error) => {
+      pushToast({ title: "Approval setting update failed", body: describeError(error).body, tone: "error" });
+    },
+  });
+
   const statusMutation = useMutation({
     mutationFn: ({ id, status }: { id: string; status: SecretStatus }) => {
       switch (status) {
@@ -1814,6 +1830,19 @@ export function Secrets() {
                   <Archive className="h-4 w-4" />
                 )}
                 {row.secret.status === "archived" ? "Restore" : "Archive"}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                disabled={useApprovalMutation.isPending}
+                data-testid="secret-use-approval-toggle"
+                onSelect={() =>
+                  useApprovalMutation.mutate({
+                    id: row.secret.id,
+                    requiresUseApproval: !row.secret.requiresUseApproval,
+                  })
+                }
+              >
+                <ShieldCheck className="h-4 w-4" />
+                {row.secret.requiresUseApproval ? "Stop requiring approval per use" : "Require approval per agent use"}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleteConfirm(row.secret)}>

@@ -94,6 +94,7 @@ export interface UpdateSecretInput {
   description?: string | null;
   externalRef?: string | null;
   providerMetadata?: Record<string, unknown> | null;
+  requiresUseApproval?: boolean;
 }
 
 export interface RotateSecretInput {

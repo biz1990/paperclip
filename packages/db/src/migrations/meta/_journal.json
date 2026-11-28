@@ -3571,6 +3571,13 @@
       "when": 1795831294825,
       "tag": "0511_thick_blackheart",
       "breakpoints": true
+    },
+    {
+      "idx": 512,
+      "version": "7",
+      "when": 1795833525009,
+      "tag": "0512_curved_dark_beast",
+      "breakpoints": true
     }
   ]
 }

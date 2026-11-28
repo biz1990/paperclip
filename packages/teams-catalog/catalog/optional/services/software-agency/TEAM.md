@@ -64,7 +64,7 @@ An optional team for an owner who runs a small software services company with AI
 - Each task states its department, expected output, acceptance criteria, due date, and risk level.
 - The board approves the analysis lead's plan before departments start.
 - A rejection or a revision request always carries the board's reason. Read it, fix what it names, and resubmit. Turn on "Require a reason to reject or send back" in Company settings to enforce this.
-- Agents never hold or ask for passwords, API keys, or client account credentials in comments. Any action on an important account (production deploy, a client's live account, money, a message to the client) needs a board approval first.
+- Agents never hold or ask for passwords, API keys, or client account credentials in comments. Any action on an important account (production deploy, a client's live account, money, a message to the client) needs a board approval first. Mark each such credential in Secrets with "Require approval per agent use", so every agent run asks the board before it can read it.
 - The UX team checks every deliverable against the client's description before QA hand-off and the board's final approval.
 - A client change in the middle of a project goes to the change manager, never straight to a developer.
 - Write updates for the board in Vietnamese unless the board asks for another language.

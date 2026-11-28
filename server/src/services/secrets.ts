@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { admitSecretUse, secretUseNeedsApproval } from "./secret-use-approval.js";
 import { and, desc, eq, inArray, isNull, like, ne, notInArray, notLike, or, sql } from "drizzle-orm";
 import type { Db } from "@paperclipai/db";
 import {
@@ -765,7 +766,8 @@ type SecretResolutionErrorCode =
   | "user_secret_missing"
   | "version_missing"
   | "version_inactive"
-  | "provider_error";
+  | "provider_error"
+  | "secret_use_approval_required";
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
@@ -863,6 +865,7 @@ function secretResolutionErrorCode(error: unknown): SecretResolutionErrorCode {
       case "version_missing":
       case "version_inactive":
       case "provider_error":
+      case "secret_use_approval_required":
         return details.code;
     }
     if (error.message === "Secret is not active") return "secret_inactive";
@@ -1443,6 +1446,10 @@ export function secretService(db: Db | DbTransaction) {
         throw forbidden("System-owned secrets require their server-only consumer", { code: "secret_system_only" });
       }
       const binding = await assertBindingContext(companyId, secret.id, bindingContext);
+      // A secret marked for approval admits one agent run per board approval.
+      if (!readOnlyEnvironmentInspection && secretUseNeedsApproval(secret, accessContext)) {
+        await admitSecretUse(db, secret, accessContext);
+      }
       const versionRow = preloaded?.secret === secret && preloaded.version?.version === resolvedVersion
         ? preloaded.version : await getSecretVersion(secret.id, resolvedVersion);
       if (!versionRow) throw new HttpError(404, "Secret version not found", { code: "version_missing" });
@@ -2723,6 +2730,7 @@ export function secretService(db: Db | DbTransaction) {
       description?: string | null;
       externalRef?: string | null;
       providerMetadata?: Record<string, unknown> | null;
+      requiresUseApproval?: boolean;
     },
   ) {
     const secret = await getById(secretId);
@@ -2808,6 +2816,8 @@ export function secretService(db: Db | DbTransaction) {
           patch.externalRef === undefined ? secret.externalRef : patch.externalRef,
         providerMetadata:
           patch.providerMetadata === undefined ? secret.providerMetadata : patch.providerMetadata,
+        requiresUseApproval:
+          patch.requiresUseApproval === undefined ? secret.requiresUseApproval : patch.requiresUseApproval,
         deletedAt: deleting ? new Date() : secret.deletedAt,
         updatedAt: new Date(),
       })
@@ -4850,6 +4860,7 @@ export function secretService(db: Db | DbTransaction) {
         description?: string | null;
         externalRef?: string | null;
         providerMetadata?: Record<string, unknown> | null;
+        requiresUseApproval?: boolean;
       },
     ) => {
       const preCheckSecret = await getById(secretId);

@@ -1,4 +1,4 @@
-import { UserPlus, Lightbulb, ShieldAlert, ShieldCheck } from "lucide-react";
+import { UserPlus, Lightbulb, ShieldAlert, ShieldCheck, KeyRound } from "lucide-react";
 import { MarkdownBody } from "./MarkdownBody";
 import { formatCents } from "../lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
@@ -9,6 +9,7 @@ export const typeLabel: Record<string, string> = {
   approve_ceo_strategy: "CEO Strategy",
   budget_override_required: "Budget Override",
   request_board_approval: "Board Approval",
+  secret_use: "Secret Use",
 };
 
 function firstNonEmptyString(...values: unknown[]): string | null {
@@ -44,6 +45,7 @@ export const typeIcon: Record<string, typeof UserPlus> = {
   approve_ceo_strategy: Lightbulb,
   budget_override_required: ShieldAlert,
   request_board_approval: ShieldCheck,
+  secret_use: KeyRound,
 };
 
 export const defaultTypeIcon = ShieldCheck;
@@ -240,6 +242,22 @@ function BoardApprovalPayloadContent({ payload }: { payload: Record<string, unkn
   );
 }
 
+/** One agent run asks to read a secret the board marked for per-use approval. */
+function SecretUsePayload({ payload }: { payload: Record<string, unknown> }) {
+  const consumedAt = firstNonEmptyString(payload.consumedAt);
+  return (
+    <div className="mt-3 space-y-1.5 text-sm">
+      <PayloadField label="Secret" value={firstNonEmptyString(payload.secretName, payload.secretKey)} />
+      <PayloadField label="Key" value={firstNonEmptyString(payload.secretKey)} />
+      <PayloadField label="Config path" value={firstNonEmptyString(payload.configPath)} />
+      <p className="text-xs text-muted-foreground">
+        Approving lets one run of the requesting agent on this task read the secret. The next run asks again.
+      </p>
+      {consumedAt && <p className="text-xs text-muted-foreground">Used by a run at {consumedAt}.</p>}
+    </div>
+  );
+}
+
 export function ApprovalPayloadRenderer({
   type,
   payload,
@@ -251,6 +269,7 @@ export function ApprovalPayloadRenderer({
 }) {
   if (type === "hire_agent") return <HireAgentPayload payload={payload} />;
   if (type === "budget_override_required") return <BudgetOverridePayload payload={payload} />;
+  if (type === "secret_use") return <SecretUsePayload payload={payload} />;
   if (type === "request_board_approval") {
     return <BoardApprovalPayload payload={payload} hideTitle={hidePrimaryTitle} />;
   }

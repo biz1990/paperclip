@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, pgTable, uuid, text, timestamp, integer, jsonb, index, uniqueIndex, foreignKey } from "drizzle-orm/pg-core";
+import { boolean, check, pgTable, uuid, text, timestamp, integer, jsonb, index, uniqueIndex, foreignKey } from "drizzle-orm/pg-core";
 import { companies } from "./companies.js";
 import { projects } from "./projects.js";
 import { agents } from "./agents.js";
@@ -30,6 +30,9 @@ export const companySecrets = pgTable(
     aiSessionEpoch: integer("ai_session_epoch").notNull().default(0),
     latestVersion: integer("latest_version").notNull().default(1),
     description: text("description"),
+    // When true, each agent run that resolves this secret needs its own
+    // approved `secret_use` approval from the board.
+    requiresUseApproval: boolean("requires_use_approval").notNull().default(false),
     lastResolvedAt: timestamp("last_resolved_at", { withTimezone: true }),
     lastRotatedAt: timestamp("last_rotated_at", { withTimezone: true }),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),

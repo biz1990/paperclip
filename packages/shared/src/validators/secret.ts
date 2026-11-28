@@ -156,6 +156,7 @@ export const updateSecretSchema = z.object({
   description: z.string().optional().nullable(),
   externalRef: z.string().optional().nullable(),
   providerMetadata: z.record(z.string(), z.unknown()).optional().nullable(),
+  requiresUseApproval: z.boolean().optional(),
 });
 
 export type UpdateSecret = z.infer<typeof updateSecretSchema>;
