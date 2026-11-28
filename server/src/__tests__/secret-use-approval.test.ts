@@ -3,6 +3,8 @@ import { HttpError } from "../errors.js";
 
 const mockNotifyApprovalWork = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock("../services/approval-work-notifications.js", () => ({ notifyApprovalWork: mockNotifyApprovalWork }));
+const mockLogActivity = vi.hoisted(() => vi.fn(async () => ({})));
+vi.mock("../services/activity-log.js", () => ({ logActivity: mockLogActivity }));
 
 const { admitSecretUse, secretUseNeedsApproval, SECRET_USE_APPROVAL_REQUIRED_CODE } = await import(
   "../services/secret-use-approval.js"
@@ -45,7 +47,10 @@ function createDb(options: { selects: Array<Array<{ id: string }>>; updates?: Ar
 }
 
 describe("secret use approval", () => {
-  beforeEach(() => mockNotifyApprovalWork.mockClear());
+  beforeEach(() => {
+    mockNotifyApprovalWork.mockClear();
+    mockLogActivity.mockClear();
+  });
 
   it("gates only agent reads of a secret marked for approval", () => {
     expect(secretUseNeedsApproval(secret, context)).toBe(true);
@@ -81,6 +86,12 @@ describe("secret use approval", () => {
     });
     expect(insertedValues[1]).toMatchObject({ issueId: "issue-1", approvalId: "approval-3" });
     expect(mockNotifyApprovalWork).toHaveBeenCalledTimes(1);
+    expect(mockLogActivity).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+      action: "approval.created",
+      entityId: "approval-3",
+      actorType: "agent",
+      agentId: "agent-1",
+    }));
   });
 
   it("reuses an open approval instead of opening a second one", async () => {
@@ -90,6 +101,7 @@ describe("secret use approval", () => {
       details: { approvalId: "approval-open" },
     });
     expect(insertedValues).toEqual([]);
+    expect(mockLogActivity).not.toHaveBeenCalled();
   });
 
   it("turns the refusal into a named configuration blocker for the run", () => {

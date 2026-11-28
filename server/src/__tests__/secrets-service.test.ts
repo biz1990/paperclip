@@ -1595,6 +1595,8 @@ describeEmbeddedPostgres("secretService", () => {
     expect(pending).toHaveLength(1);
     expect(pending[0]).toMatchObject({ type: "secret_use", status: "pending", requestedByAgentId: agentId });
     expect(pending[0].payload).toMatchObject({ secretId: secret.id, agentId, issueId: null });
+    const opened = await db.select().from(activityLog).where(eq(activityLog.entityId, pending[0].id));
+    expect(opened).toEqual([expect.objectContaining({ action: "approval.created", actorType: "agent", agentId })]);
 
     // A retry before the board decides reuses the same request.
     await expect(svc.resolveEnvBindings(companyId, env, runContext(heartbeatRunId))).rejects.toMatchObject({
