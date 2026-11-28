@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-09T20:56:53.242Z",
+  "generatedAt": "2026-11-28T02:25:31.143Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -534,6 +534,238 @@
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
       "contentHash": "sha256:06822cec5f2b6910cb37ba0ebd5e04ed5c7e34f77225564ddddc2470779cdaa6"
+    },
+    {
+      "id": "paperclipai:optional:services:software-agency",
+      "key": "paperclipai/optional/services/software-agency",
+      "kind": "optional",
+      "category": "services",
+      "slug": "software-agency",
+      "name": "Software Agency",
+      "description": "Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management.",
+      "path": "catalog/optional/services/software-agency",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "agency",
+        "services",
+        "software"
+      ],
+      "tags": [
+        "agency",
+        "client-delivery",
+        "requirements",
+        "uat",
+        "change-requests"
+      ],
+      "counts": {
+        "agents": 10,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 2,
+        "localSkills": 0,
+        "catalogSkills": 7,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "analysis-lead"
+      ],
+      "agentSlugs": [
+        "account-lead",
+        "analysis-lead",
+        "app-dev-lead",
+        "app-developer",
+        "change-manager",
+        "marketing-lead",
+        "sales-lead",
+        "systems-lead",
+        "uat-tester",
+        "ux-lead"
+      ],
+      "projectSlugs": [
+        "client-delivery"
+      ],
+      "requiredSkills": [
+        {
+          "type": "catalog",
+          "ref": "doc-maintenance",
+          "agentSlugs": [
+            "app-dev-lead",
+            "app-developer",
+            "systems-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:docs:doc-maintenance",
+          "catalogSkillKey": "paperclipai/bundled/docs/doc-maintenance"
+        },
+        {
+          "type": "catalog",
+          "ref": "github-pr-workflow",
+          "agentSlugs": [
+            "app-dev-lead",
+            "app-developer",
+            "systems-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:software-development:github-pr-workflow",
+          "catalogSkillKey": "paperclipai/bundled/software-development/github-pr-workflow"
+        },
+        {
+          "type": "catalog",
+          "ref": "issue-triage",
+          "agentSlugs": [
+            "analysis-lead",
+            "change-manager"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:issue-triage",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/issue-triage"
+        },
+        {
+          "type": "catalog",
+          "ref": "qa-acceptance",
+          "agentSlugs": [
+            "uat-tester",
+            "ux-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:quality:qa-acceptance",
+          "catalogSkillKey": "paperclipai/bundled/quality/qa-acceptance"
+        },
+        {
+          "type": "catalog",
+          "ref": "summarize-status",
+          "agentSlugs": [
+            "account-lead",
+            "analysis-lead",
+            "change-manager",
+            "marketing-lead",
+            "sales-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:summarize-status",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/summarize-status"
+        },
+        {
+          "type": "catalog",
+          "ref": "task-planning",
+          "agentSlugs": [
+            "account-lead",
+            "analysis-lead",
+            "app-dev-lead",
+            "change-manager",
+            "marketing-lead",
+            "sales-lead",
+            "systems-lead",
+            "ux-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:task-planning",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/task-planning"
+        },
+        {
+          "type": "catalog",
+          "ref": "wireframe",
+          "agentSlugs": [
+            "ux-lead"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:product:wireframe",
+          "catalogSkillKey": "paperclipai/bundled/product/wireframe"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 4773,
+          "sha256": "20257c6a467eac59eb9f629bf8e76ff59d22645180ff5677a8cddb8bcb2c7e86"
+        },
+        {
+          "path": "agents/account-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 596,
+          "sha256": "553fbb923e8ec899437031b93e2a4a6fbe3188832681a5ee2a6691fa771c6968"
+        },
+        {
+          "path": "agents/analysis-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1447,
+          "sha256": "1e0e4f2cf181e361455212da0406c665ead7d35ba930c9f815ed91bf20b20586"
+        },
+        {
+          "path": "agents/app-dev-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 600,
+          "sha256": "d971c3163af4f354f027fcb11724bcf51c7302e65f506c71b21202ea079e37bc"
+        },
+        {
+          "path": "agents/app-developer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 485,
+          "sha256": "6e360460ebf213a944f30231b6737a785ea493cbb4ca364f6d8746ca8e534a4f"
+        },
+        {
+          "path": "agents/change-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 741,
+          "sha256": "b2a602c4fccf969f4db72d2667f3c519ef306585742a863b62b33930f84ee314"
+        },
+        {
+          "path": "agents/marketing-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 476,
+          "sha256": "380bf57b55cf32724b472262ffdf7b23257635690843ebecbad1a604619bcf10"
+        },
+        {
+          "path": "agents/sales-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 547,
+          "sha256": "7311f316591805868b20c5521100b8bc906e72bb8600b9d21e7495c0e11ec7c6"
+        },
+        {
+          "path": "agents/systems-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 622,
+          "sha256": "ce6028e1fa36e8209d75a04145fbec3d82b9d664c56a4d178f3699a2d45fd06c"
+        },
+        {
+          "path": "agents/uat-tester/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 489,
+          "sha256": "38208f173402f877e8e1742c3ade324098ac5e4c52b277e2d4a354cbf0ce5e7d"
+        },
+        {
+          "path": "agents/ux-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 703,
+          "sha256": "2c917645fe131e2080431f8b6432b5526959e06d286e73b684d29a26c452fb09"
+        },
+        {
+          "path": "projects/client-delivery/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 370,
+          "sha256": "e6dc76abc77f0e3dbebc299c7ed19ce1ef099bc979bc5b9b000b02cd7d058f20"
+        },
+        {
+          "path": "projects/client-delivery/tasks/weekly-delivery-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 309,
+          "sha256": "49e53d72befa5e9ef8ae9ea03d1745a4d0df5bd9eb20978e835d16acb4fee75d"
+        },
+        {
+          "path": "projects/client-delivery/tasks/weekly-pipeline-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 311,
+          "sha256": "01a8496685dc1acb08998df82d6249d697c31e0ba5c40c2a816da120f1c16517"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:f167c9de6d869d129a8c6c4e64940c020679438ef0b0b3b8613bda4d9c3c612c"
     }
   ]
 }

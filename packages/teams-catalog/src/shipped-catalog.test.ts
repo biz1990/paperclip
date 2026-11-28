@@ -16,6 +16,7 @@ const EXPECTED_BUNDLED_KEYS = [
 const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/communications/speko-company-phone-agent",
   "paperclipai/optional/content/content-machine",
+  "paperclipai/optional/services/software-agency",
 ];
 
 const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -102,6 +103,16 @@ describe("shipped teams catalog", () => {
       "product-design/ux-designer": { role: "designer", reportsTo: null, skills: ["wireframe", "design-critique", "task-planning"] },
       "speko-company-phone-agent/speko-company-phone-agent": { role: "general", reportsTo: null, skills: undefined },
       "content-machine/content-lead": { role: "content-strategist", reportsTo: null, skills: ["content-calendar"] },
+      "software-agency/analysis-lead": { role: "pm", reportsTo: null, skills: ["task-planning", "issue-triage", "summarize-status"] },
+      "software-agency/sales-lead": { role: "general", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
+      "software-agency/marketing-lead": { role: "cmo", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
+      "software-agency/account-lead": { role: "general", reportsTo: "analysis-lead", skills: ["task-planning", "summarize-status"] },
+      "software-agency/systems-lead": { role: "devops", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance"] },
+      "software-agency/app-dev-lead": { role: "cto", reportsTo: "analysis-lead", skills: ["github-pr-workflow", "task-planning", "doc-maintenance"] },
+      "software-agency/app-developer": { role: "engineer", reportsTo: "app-dev-lead", skills: ["github-pr-workflow", "doc-maintenance"] },
+      "software-agency/ux-lead": { role: "designer", reportsTo: "analysis-lead", skills: ["qa-acceptance", "wireframe", "task-planning"] },
+      "software-agency/uat-tester": { role: "qa", reportsTo: "ux-lead", skills: ["qa-acceptance"] },
+      "software-agency/change-manager": { role: "pm", reportsTo: "analysis-lead", skills: ["task-planning", "issue-triage", "summarize-status"] },
     };
     const observed: Record<string, unknown> = {};
     for (const team of catalogTeams) {

@@ -1,0 +1,82 @@
+---
+name: Software Agency
+description: Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management.
+schema: agentcompanies/v1
+slug: software-agency
+category: services
+key: paperclipai/optional/services/software-agency
+manager: agents/analysis-lead/AGENTS.md
+includes:
+  - agents/sales-lead/AGENTS.md
+  - agents/marketing-lead/AGENTS.md
+  - agents/account-lead/AGENTS.md
+  - agents/systems-lead/AGENTS.md
+  - agents/app-dev-lead/AGENTS.md
+  - agents/app-developer/AGENTS.md
+  - agents/ux-lead/AGENTS.md
+  - agents/uat-tester/AGENTS.md
+  - agents/change-manager/AGENTS.md
+  - projects/client-delivery/PROJECT.md
+defaultInstall: false
+recommendedForCompanyTypes:
+  - agency
+  - services
+  - software
+tags:
+  - agency
+  - client-delivery
+  - requirements
+  - uat
+  - change-requests
+requiredSkills:
+  - paperclipai/bundled/paperclip-operations/task-planning
+  - paperclipai/bundled/paperclip-operations/issue-triage
+  - paperclipai/bundled/paperclip-operations/summarize-status
+  - paperclipai/bundled/software-development/github-pr-workflow
+  - paperclipai/bundled/quality/qa-acceptance
+  - paperclipai/bundled/product/wireframe
+  - paperclipai/bundled/docs/doc-maintenance
+---
+
+# Software Agency
+
+An optional team for an owner who runs a small software services company with AI agents and takes programming work from partners. The human owner is the operations director on the board. Every department head reports up to the analysis lead, who answers to the board.
+
+## Contents
+
+- `analysis-lead`: head of requirements analysis (BA) and team root. Turns each client request into scoped tasks and routes every task to one department.
+- `sales-lead`: head of sales. Qualifies leads and prepares quotes and proposals for board approval.
+- `marketing-lead`: head of marketing. Plans campaigns and content that bring in partner work.
+- `account-lead`: head of accounts (sales operations). Owns signed clients, contracts, invoicing requests, and the client's point of contact.
+- `systems-lead`: head of systems development. Owns infrastructure, environments, deployment, and integrations.
+- `app-dev-lead`: head of application development. Plans, reviews, and merges application code.
+- `app-developer`: implementer in the application development team.
+- `ux-lead`: head of user experience. Owns UX quality and user acceptance against the client's description.
+- `uat-tester`: tries each build as the client would, and files feedback with evidence.
+- `change-manager`: head of change management. Assesses mid-project requests to add, remove, or change features or UI.
+- `client-delivery` project: the backlog that holds client work.
+- `weekly-delivery-review` and `weekly-pipeline-review` routines: recurring status for the board.
+
+## Working rules every agent follows
+
+- A client request goes to the analysis lead first. No department starts work that the analysis lead did not route.
+- Each task states its department, expected output, acceptance criteria, due date, and risk level.
+- The board approves the analysis lead's plan before departments start.
+- A rejection or a revision request always carries the board's reason. Read it, fix what it names, and resubmit. Turn on "Require a reason to reject or send back" in Company settings to enforce this.
+- Agents never hold or ask for passwords, API keys, or client account credentials in comments. Any action on an important account (production deploy, a client's live account, money, a message to the client) needs a board approval first.
+- The UX team checks every deliverable against the client's description before QA hand-off and the board's final approval.
+- A client change in the middle of a project goes to the change manager, never straight to a developer.
+- Write updates for the board in Vietnamese unless the board asks for another language.
+
+## Skill rationale
+
+- `task-planning` and `issue-triage` let the analysis lead and the change manager scope and route work.
+- `summarize-status` keeps the weekly reviews short and actionable for the board.
+- `github-pr-workflow` keeps application and systems changes reviewable.
+- `qa-acceptance` gives the UX team a structured pass or fail format with evidence.
+- `wireframe` lets the UX lead sketch screens when a request is unclear.
+- `doc-maintenance` keeps client-facing docs aligned with what shipped.
+
+## Migration notes
+
+This entry is content only. It ships no scripts and no external sources. Adapter types are left out of frontmatter so the import preview lets the operator choose one per agent. Reporting lines are a starting point. The board can make any head report straight to the board after install.
