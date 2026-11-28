@@ -24,6 +24,7 @@ The approved plan for this package lives at [PAP-10206 plan document](/PAP/issue
 ## Optional entries shipped in Phase H
 
 - `paperclipai/optional/content/content-machine` — vendored local `content-calendar` skill, single content lead, recurring weekly content review. Kept from Phase B as the canonical fixture for local-skill resolution.
+- `paperclipai/optional/services/software-agency` — software services company for partner programming work: an analysis lead (team root) routes client requests to sales, marketing, accounts, systems, app development, UX acceptance (UX lead and UAT tester), and change management. Content only; uses bundled skills; weekly delivery and pipeline reviews.
 
 ## Intentionally deferred
 
