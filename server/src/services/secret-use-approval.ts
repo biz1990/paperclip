@@ -2,6 +2,7 @@ import { and, asc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { approvals, issueApprovals, type Db } from "@paperclipai/db";
 import { HttpError } from "../errors.js";
 import { notifyApprovalWork } from "./approval-work-notifications.js";
+import { logActivity } from "./activity-log.js";
 
 /** Error `details.code` when an agent run needs the board to approve a secret use. */
 export const SECRET_USE_APPROVAL_REQUIRED_CODE = "secret_use_approval_required";
@@ -106,13 +107,13 @@ export async function admitSecretUse(
   });
   if (claimed) return { approvalId: claimed.id };
 
-  const approvalId = await db.transaction(async (tx) => {
+  const opened = await db.transaction(async (tx) => {
     const [open] = await tx
       .select({ id: approvals.id })
       .from(approvals)
       .where(and(use, inArray(approvals.status, ["pending", "revision_requested"])))
       .limit(1);
-    if (open) return open.id;
+    if (open) return { id: open.id, created: false };
     await notifyApprovalWork(tx, secret.companyId, issueId ? { issueIds: [issueId] } : undefined);
     const [created] = await tx
       .insert(approvals)
@@ -140,8 +141,21 @@ export async function admitSecretUse(
         .values({ companyId: secret.companyId, issueId, approvalId: created.id, linkedByAgentId: agentId })
         .onConflictDoNothing();
     }
-    return created.id;
+    return { id: created.id, created: true };
   });
-  throw secretUseApprovalRequiredError(approvalId, secret.name);
+  if (opened.created) {
+    // A new request is a governed mutation: record it, which also tells plugins (for example board notifications).
+    await logActivity(db as Db, {
+      companyId: secret.companyId,
+      actorType: "agent",
+      actorId: agentId,
+      agentId,
+      action: "approval.created",
+      entityType: "approval",
+      entityId: opened.id,
+      details: { type: SECRET_USE_APPROVAL_TYPE, issueIds: issueId ? [issueId] : [], secretKey: secret.key },
+    });
+  }
+  throw secretUseApprovalRequiredError(opened.id, secret.name);
 }
 
