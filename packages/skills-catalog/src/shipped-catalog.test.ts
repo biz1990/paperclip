@@ -21,11 +21,17 @@ const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/browser/agent-browser",
   "paperclipai/optional/content/release-announcement",
   "paperclipai/optional/content/simplified-english",
+  "paperclipai/optional/devops/deployment-runbook",
   "paperclipai/optional/finance/ramp",
   "paperclipai/optional/product/change-request",
   "paperclipai/optional/product/design-critique",
+  "paperclipai/optional/product/ui-implementation",
+  "paperclipai/optional/quality/test-strategy",
   "paperclipai/optional/quality/uat-acceptance",
   "paperclipai/optional/research/last30days",
+  "paperclipai/optional/security/security-review",
+  "paperclipai/optional/software-development/api-design",
+  "paperclipai/optional/software-development/code-review",
   "paperclipai/optional/software-development/prepare-mcp-integration",
 ];
 

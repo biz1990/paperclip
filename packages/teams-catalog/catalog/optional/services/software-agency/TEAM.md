@@ -36,6 +36,12 @@ requiredSkills:
   - paperclipai/bundled/quality/qa-acceptance
   - paperclipai/optional/quality/uat-acceptance
   - paperclipai/optional/product/change-request
+  - paperclipai/optional/software-development/code-review
+  - paperclipai/optional/software-development/api-design
+  - paperclipai/optional/security/security-review
+  - paperclipai/optional/quality/test-strategy
+  - paperclipai/optional/product/ui-implementation
+  - paperclipai/optional/devops/deployment-runbook
   - paperclipai/bundled/product/wireframe
   - paperclipai/bundled/docs/doc-maintenance
 ---
@@ -78,6 +84,9 @@ An optional team for an owner who runs a small software services company with AI
 - `qa-acceptance` gives the UX team a structured pass or fail format with evidence.
 - `uat-acceptance` lets the UX lead and the UAT tester try each build in a real browser with Playwright, attach screenshots, and post a verdict against the client's description.
 - `change-request` gives the change manager one path for client changes: assess, file a `change_request` approval, then save a new requirements version. The analysis lead uses it to replan.
+- `code-review`, `api-design`, `test-strategy`, and `security-review` give the app development lead and the developer a senior engineer's review, contract, testing, and security checklists.
+- `deployment-runbook` and `security-review` let the systems lead ship to a client's servers with a backup, a rollback, and board approval for production.
+- `ui-implementation` gives the developer and the UX team responsive, accessible (WCAG 2.2 AA) screens that fit Vietnamese text.
 - `wireframe` lets the UX lead sketch screens when a request is unclear.
 - `doc-maintenance` keeps client-facing docs aligned with what shipped.
 
