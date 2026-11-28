@@ -148,6 +148,7 @@ import {
   workspaceOperationService,
 } from "../services/index.js";
 import { badRequest, conflict, forbidden, HttpError, notFound, unprocessable } from "../errors.js";
+import { assertDecisionReasonGiven } from "../services/approval-decision-reason.js";
 import { ONBOARDING_FIRST_TASK_SKILL_KEY, PAPERCLIP_CORE_SKILL_KEYS } from "../services/company-skills.js";
 import { createRunSecretRedactionRegistry } from "../services/run-secret-redaction.js";
 import { agentBudgetPage, assertAuthenticated, assertBoard, assertCompanyAccess, COMPANY_BUDGETS_PAGE, assertInstanceAdmin, buildActorSecretContext, getAccessibleResource, getActorInfo, hasCompanyAccess } from "./authz.js";
@@ -6166,8 +6167,19 @@ export function agentRoutes(
     }
     await assertBoardCanTerminateAgent(req, existing);
 
+    // Terminating a pending hire rejects it, so it follows the company's
+    // decision-reason setting like any other reject.
+    const rawDecisionNote = (req.body as { decisionNote?: unknown } | undefined)?.decisionNote;
+    if (rawDecisionNote !== undefined && rawDecisionNote !== null && typeof rawDecisionNote !== "string") {
+      throw badRequest("decisionNote must be a string");
+    }
+    const decisionNote = typeof rawDecisionNote === "string" && rawDecisionNote.trim() ? rawDecisionNote.trim() : null;
+    if (existing.status === "pending_approval") {
+      await assertDecisionReasonGiven(db, existing.companyId, decisionNote);
+    }
+
     const agent = existing.status === "pending_approval"
-      ? (await approvalsSvc.rejectHire(id, req.actor.userId ?? "board"))?.agent
+      ? (await approvalsSvc.rejectHire(id, req.actor.userId ?? "board", decisionNote))?.agent
       : await svcLifecycle.terminateAgent(id);
     if (!agent) {
       res.status(404).json({ error: "Agent not found" });

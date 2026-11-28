@@ -39,6 +39,8 @@ import { pendingAgentSetupChoice } from "../lib/agent-setup-choice";
 import { copyTextToClipboard } from "../lib/clipboard";
 import { useDialogActions } from "../context/DialogContext";
 import { useToastActions } from "../context/ToastContext";
+import { Textarea } from "./ui/textarea";
+import { useDecisionReasonRequired } from "../hooks/useDecisionReasonRequired";
 import {
   buildDuplicateAgentPayload,
   duplicateAgentName,
@@ -229,6 +231,9 @@ export function AgentActionButtons({
   const { pushToast } = useToastActions();
   const [moreOpen, setMoreOpen] = useState(false);
   const [pauseConfirmOpen, setPauseConfirmOpen] = useState(false);
+  const [rejectHireOpen, setRejectHireOpen] = useState(false);
+  const [rejectHireReason, setRejectHireReason] = useState("");
+  const decisionReasonRequired = useDecisionReasonRequired(companyId ?? agent.companyId);
   const pendingNavigationChangesRef = useRef(hasPendingNavigationChanges);
   const beforeNavigateRef = useRef(onBeforeNavigate);
   const agentActionStartedDirtyRef = useRef(false);
@@ -287,7 +292,11 @@ export function AgentActionButtons({
         case "resume": return agentsApi.resume(agent.id, resolvedCompanyId ?? undefined);
         case "clear_error": return agentsApi.clearError(agent.id, resolvedCompanyId ?? undefined);
         case "approve": return agentsApi.approve(agent.id, resolvedCompanyId ?? undefined);
-        case "terminate": return agentsApi.terminate(agent.id, resolvedCompanyId ?? undefined);
+        case "terminate": return agentsApi.terminate(
+          agent.id,
+          resolvedCompanyId ?? undefined,
+          agent.status === "pending_approval" ? rejectHireReason.trim() || undefined : undefined,
+        );
       }
     },
     onSuccess: (data, action) => {
@@ -383,6 +392,44 @@ export function AgentActionButtons({
       ...pendingAgentSetupChoice(agent),
     })}`);
   };
+  // Terminating a pending hire rejects it. When the company requires a reason,
+  // ask for it first so the reject carries it.
+  const requestTerminate = () => {
+    if (isPendingApproval && decisionReasonRequired) {
+      setRejectHireReason("");
+      setRejectHireOpen(true);
+      return;
+    }
+    agentAction.mutate("terminate");
+  };
+  const rejectHireDialog = (
+    <AlertDialog open={rejectHireOpen} onOpenChange={setRejectHireOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Reject this hire?</AlertDialogTitle>
+          <AlertDialogDescription>
+            This company requires a reason. The requesting agent reads it to know what to change.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <Textarea
+          data-testid="reject-hire-reason"
+          value={rejectHireReason}
+          onChange={(event) => setRejectHireReason(event.target.value)}
+          placeholder="Why is this hire rejected?"
+          rows={3}
+        />
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            disabled={rejectHireReason.trim().length === 0}
+            onClick={() => agentAction.mutate("terminate")}
+          >
+            Reject hire
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
   const pauseDialog = pauseConfirm ? (
     <AlertDialog open={pauseConfirmOpen} onOpenChange={setPauseConfirmOpen}>
       <AlertDialogContent>
@@ -516,7 +563,7 @@ export function AgentActionButtons({
                   className={cn(item, "text-destructive")}
                   onClick={select(() => {
                     if (onTerminateSuccess && !confirmNavigationStart(agentActionStartedDirtyRef)) return;
-                    agentAction.mutate("terminate");
+                    requestTerminate();
                   })}
                 >
                   <Trash2 className={cn(icon, "text-destructive")} />
@@ -548,6 +595,7 @@ export function AgentActionButtons({
           </Button>
         )}
         {pauseDialog}
+        {rejectHireDialog}
       </div>
     );
   }
@@ -678,7 +726,7 @@ export function AgentActionButtons({
               onClick={() => {
                 setMoreOpen(false);
                 if (onTerminateSuccess && !confirmNavigationStart(agentActionStartedDirtyRef)) return;
-                agentAction.mutate("terminate");
+                requestTerminate();
               }}
             >
               <Trash2 className="h-3 w-3" />
@@ -687,6 +735,7 @@ export function AgentActionButtons({
           )}
         </PopoverContent>
       </Popover>
+      {rejectHireDialog}
     </div>
   );
 }

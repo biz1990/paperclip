@@ -38,6 +38,8 @@ export interface CompanyPortabilityCompanyManifestEntry {
   description: string | null;
   logoPath: string | null;
   requireBoardApprovalForNewAgents: boolean;
+  /** Absent in packages exported before the setting existed; import then keeps the target's value. */
+  requireDecisionReasonForRejections?: boolean;
   feedbackDataSharingEnabled: boolean;
   feedbackDataSharingConsentAt: string | null;
   feedbackDataSharingConsentByUserId: string | null;
