@@ -786,6 +786,27 @@ describe("company portability", () => {
     expect(asTextFile(exported.files[".paperclip.yaml"])).toContain("requireBoardApprovalForNewAgents: true");
   });
 
+  it("exports the decision-reason setting when the company turned it on", async () => {
+    const portability = companyPortabilityService({} as any);
+
+    companySvc.getById.mockResolvedValueOnce({
+      id: "company-1",
+      name: "Paperclip",
+      description: null,
+      issuePrefix: "PAP",
+      logoAssetId: null,
+      logoUrl: null,
+      requireBoardApprovalForNewAgents: false,
+      requireDecisionReasonForRejections: true,
+    });
+
+    const exported = await portability.exportBundle("company-1", {
+      include: { company: true, agents: false, projects: false, issues: false },
+    });
+
+    expect(asTextFile(exported.files[".paperclip.yaml"])).toContain("requireDecisionReasonForRejections: true");
+  });
+
   it("exports legacy inline sensitive env values as declarations without values", async () => {
     const portability = companyPortabilityService({} as any);
     agentSvc.list.mockResolvedValue([
@@ -5297,6 +5318,51 @@ describe("company portability", () => {
       undefined,
     );
     expect(result.warnings).toContain(v5Warning);
+  });
+
+  it("imports the decision-reason setting into a new company", async () => {
+    const portability = companyPortabilityService({} as any);
+
+    companySvc.create.mockResolvedValue({ id: "company-imported", name: "Reason Import" });
+    accessSvc.ensureMembership.mockResolvedValue(undefined);
+    agentSvc.list.mockResolvedValue([]);
+    issueSvc.create.mockResolvedValue({ id: "issue-imported", title: "Kickoff", projectId: null });
+
+    const request = {
+      source: {
+        type: "inline" as const,
+        rootPath: "legacy-package",
+        files: legacyPackageFiles(["company:", "  requireDecisionReasonForRejections: true"]),
+      },
+      include: { company: true, agents: false, projects: false, issues: true },
+      target: { mode: "new_company" as const, newCompanyName: "Reason Import" },
+      agents: "all" as const,
+      collisionStrategy: "rename" as const,
+    };
+
+    const preview = await portability.previewImport(request);
+    expect(preview.errors).toEqual([]);
+    expect(preview.manifest.company?.requireDecisionReasonForRejections).toBe(true);
+
+    await portability.importBundle(request, "user-1");
+    expect(companySvc.create).toHaveBeenCalledWith(
+      expect.objectContaining({ requireDecisionReasonForRejections: true }),
+    );
+  });
+
+  it("leaves the decision-reason setting out of the manifest when a package does not carry it", async () => {
+    const portability = companyPortabilityService({} as any);
+
+    const preview = await portability.previewImport({
+      source: { type: "inline", rootPath: "legacy-package", files: legacyPackageFiles([]) },
+      include: { company: true, agents: false, projects: false, issues: true },
+      target: { mode: "new_company", newCompanyName: "Legacy Import" },
+      agents: "all",
+      collisionStrategy: "rename",
+    });
+
+    expect(preview.errors).toEqual([]);
+    expect(preview.manifest.company).not.toHaveProperty("requireDecisionReasonForRejections");
   });
 
   it("keeps packages declaring schemaVersions below 5 importable", async () => {

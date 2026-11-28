@@ -2,6 +2,7 @@ import { notifyToolReviewChange } from "./tool-review-work-notifications.js";
 import { writeApprovalChange } from "./approval-work-notifications.js";
 import { approvalResolutionRecords, resolvableApprovalStatuses as resolvableStatuses } from "../lib/approval-records.js";
 import { notifyHireApproved } from "./hire-hook.js";
+import { assertDecisionReasonGiven } from "./approval-decision-reason.js";
 
 import { and, asc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@paperclipai/db";
@@ -91,6 +92,7 @@ export function approvalRecords(db: Db) {
       if (existing.status !== "pending") {
         throw unprocessable("Only pending approvals can request revision");
       }
+      await assertDecisionReasonGiven(db, existing.companyId, decisionNote);
 
       const now = new Date();
       return writeApprovalChange(db, existing.companyId, tx => tx
@@ -192,6 +194,10 @@ export function approvalService(db: Db) {
 
   async function decide(id: string, status: "approved" | "rejected", userId: string, note?: string | null) {
     const approval = await getExistingApproval(id);
+    // Only an open approval is decided here; a retry on a resolved one stays a no-op.
+    if (status === "rejected" && resolvableStatuses.includes(approval.status)) {
+      await assertDecisionReasonGiven(db, approval.companyId, note);
+    }
     if (approval.type === "hire_agent") {
       const result = await decideHire({ approvalId: id }, status, userId, note);
       return { approval: result!.approval!, applied: result!.applied };

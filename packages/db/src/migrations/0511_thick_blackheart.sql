@@ -1,0 +1,1 @@
+ALTER TABLE "companies" ADD COLUMN "require_decision_reason_for_rejections" boolean DEFAULT false NOT NULL;

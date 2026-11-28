@@ -46,7 +46,11 @@ function createApproval(status: string): ApprovalRecord {
   };
 }
 
-function createDbStub(selectResults: ApprovalRecord[][], updateResults: ApprovalRecord[]) {
+function createDbStub(
+  selectResults: ApprovalRecord[][],
+  updateResults: ApprovalRecord[],
+  options: { requireDecisionReason?: boolean } = {},
+) {
   const pendingSelectResults = [...selectResults];
   let inTransaction = false;
   const selectWhere = vi.fn(async () => (inTransaction ? pendingSelectResults.shift() : pendingSelectResults[0]) ?? []);
@@ -55,8 +59,10 @@ function createDbStub(selectResults: ApprovalRecord[][], updateResults: Approval
     : table === companies
     ? { where: () => ({ for: async () => [{ id: "company-1" }] }) }
     : { where: selectWhere });
-  const select = vi.fn((fields?: { id?: unknown }) => fields?.id === approvals.id
+  const select = vi.fn((fields?: { id?: unknown; requireDecisionReason?: unknown }) => fields?.id === approvals.id
     ? { from: () => ({ where: () => ({ for: async () => [{ id: "approval-1" }] }) }) }
+    : fields && "requireDecisionReason" in fields
+    ? { from: () => ({ where: async () => [{ requireDecisionReason: options.requireDecisionReason ?? false }] }) }
     : { from });
 
   const returning = vi.fn(async () => updateResults);
@@ -108,6 +114,66 @@ describe("approvalService resolution idempotency", () => {
     expect(result.applied).toBe(false);
     expect(result.approval.status).toBe("rejected");
     expect(mockAgentService.terminate).not.toHaveBeenCalled();
+  });
+
+  it("refuses a reject without a reason when the company requires one", async () => {
+    const dbStub = createDbStub([[createApproval("pending")]], [], { requireDecisionReason: true });
+    const svc = approvalService(dbStub.db as any);
+
+    await expect(svc.reject("approval-1", "board", "   ")).rejects.toMatchObject({
+      status: 422,
+      details: { code: "decision_reason_required" },
+    });
+    expect(dbStub.returning).not.toHaveBeenCalled();
+    expect(mockAgentService.terminate).not.toHaveBeenCalled();
+  });
+
+  it("accepts a reject with a reason when the company requires one", async () => {
+    const dbStub = createDbStub(
+      [[createApproval("pending")], [createApproval("rejected")]],
+      [],
+      { requireDecisionReason: true },
+    );
+    const svc = approvalService(dbStub.db as any);
+
+    const result = await svc.reject("approval-1", "board", "Scope is unclear; split it per department.");
+    expect(result.approval.status).toBe("rejected");
+  });
+
+  it("allows a reject without a reason when the company does not require one", async () => {
+    const dbStub = createDbStub([[createApproval("pending")], [createApproval("rejected")]], []);
+    const svc = approvalService(dbStub.db as any);
+
+    const result = await svc.reject("approval-1", "board", null);
+    expect(result.approval.status).toBe("rejected");
+  });
+
+  it("keeps a reject retry on a resolved approval a no-op even when a reason is required", async () => {
+    const dbStub = createDbStub([[createApproval("rejected")]], [], { requireDecisionReason: true });
+    const svc = approvalService(dbStub.db as any);
+
+    const result = await svc.reject("approval-1", "board", null);
+    expect(result.applied).toBe(false);
+  });
+
+  it("refuses a revision request without a reason when the company requires one", async () => {
+    const dbStub = createDbStub([[createApproval("pending")]], [], { requireDecisionReason: true });
+    const svc = approvalService(dbStub.db as any);
+
+    await expect(svc.requestRevision("approval-1", "board", "")).rejects.toMatchObject({
+      status: 422,
+      details: { code: "decision_reason_required" },
+    });
+    expect(dbStub.returning).not.toHaveBeenCalled();
+  });
+
+  it("never needs a reason to approve", async () => {
+    const approved = createApproval("approved");
+    const dbStub = createDbStub([[createApproval("pending")]], [approved], { requireDecisionReason: true });
+    const svc = approvalService(dbStub.db as any);
+
+    const result = await svc.approve("approval-1", "board", null);
+    expect(result.applied).toBe(true);
   });
 
   it("still performs side effects when the resolution update is newly applied", async () => {

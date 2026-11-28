@@ -43,6 +43,12 @@ export interface Company {
    */
   budgetOwnerUserId: string | null;
   requireBoardApprovalForNewAgents: boolean;
+  /**
+   * When true, rejecting an approval or asking for a revision needs a
+   * decision note, so the requesting agent learns what to redo. Absent
+   * means false (older snapshots and fixtures predate the setting).
+   */
+  requireDecisionReasonForRejections?: boolean;
   interactionResolverGovernance: InteractionResolverGovernance;
   feedbackDataSharingEnabled: boolean;
   feedbackDataSharingConsentAt: Date | null;

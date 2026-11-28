@@ -130,6 +130,7 @@ const mockInstanceSettingsService = vi.hoisted(() => ({
 }));
 
 const mockRunSshCommand = vi.hoisted(() => vi.fn());
+const mockAssertDecisionReasonGiven = vi.hoisted(() => vi.fn(async () => {}));
 
 function registerModuleMocks() {
   vi.doMock("../lib/agent-runner-platform.js", () => ({
@@ -212,6 +213,10 @@ function registerModuleMocks() {
 
   vi.doMock("../services/activity-log.js", () => ({
     logActivity: mockLogActivity,
+  }));
+
+  vi.doMock("../services/approval-decision-reason.js", () => ({
+    assertDecisionReasonGiven: mockAssertDecisionReasonGiven,
   }));
 
   vi.doMock("../services/instance-settings.js", () => ({
@@ -1745,9 +1750,61 @@ describe("agent permission routes", () => {
       .send({}));
 
     expect(res.status).toBe(200);
-    expect(mockApprovalService.rejectHire).toHaveBeenCalledWith(agentId, "board-user");
+    expect(mockAssertDecisionReasonGiven).toHaveBeenCalledWith(expect.anything(), companyId, null);
+    expect(mockApprovalService.rejectHire).toHaveBeenCalledWith(agentId, "board-user", null);
     // The hire decision rejects the pending agent; the route must not terminate again.
     expect(mockAgentService.terminate).not.toHaveBeenCalled();
+  });
+
+  it("passes the reject reason through when terminating a still-pending agent", async () => {
+    mockAgentService.getById.mockResolvedValue({ ...baseAgent, status: "pending_approval" });
+    mockApprovalService.rejectHire.mockResolvedValue({
+      agent: { ...baseAgent, status: "terminated" },
+      approval: { id: "approval-1", status: "rejected" },
+      applied: true,
+    });
+    mockHeartbeatService.cancelInvocationsForAgents.mockResolvedValue({
+      agentIds: [agentId],
+      runsCancelled: 0,
+      wakeupsCancelled: 0,
+    });
+    const app = await createApp({
+      type: "board",
+      userId: "board-user",
+      source: "local_implicit",
+      isInstanceAdmin: true,
+      companyIds: [companyId],
+    });
+
+    const res = await requestApp(app, (baseUrl) => request(baseUrl)
+      .post(`/api/agents/${agentId}/terminate`)
+      .send({ decisionNote: "  Role overlaps the BA team.  " }));
+
+    expect(res.status).toBe(200);
+    expect(mockAssertDecisionReasonGiven).toHaveBeenCalledWith(expect.anything(), companyId, "Role overlaps the BA team.");
+    expect(mockApprovalService.rejectHire).toHaveBeenCalledWith(agentId, "board-user", "Role overlaps the BA team.");
+  });
+
+  it("refuses to reject a pending hire without a reason when the company requires one", async () => {
+    mockAgentService.getById.mockResolvedValue({ ...baseAgent, status: "pending_approval" });
+    const { unprocessable } = await import("../errors.js");
+    mockAssertDecisionReasonGiven.mockRejectedValueOnce(
+      unprocessable("A reason is required", { code: "decision_reason_required" }),
+    );
+    const app = await createApp({
+      type: "board",
+      userId: "board-user",
+      source: "local_implicit",
+      isInstanceAdmin: true,
+      companyIds: [companyId],
+    });
+
+    const res = await requestApp(app, (baseUrl) => request(baseUrl)
+      .post(`/api/agents/${agentId}/terminate`)
+      .send({}));
+
+    expect(res.status).toBe(422);
+    expect(mockApprovalService.rejectHire).not.toHaveBeenCalled();
   });
 
   it.each([
