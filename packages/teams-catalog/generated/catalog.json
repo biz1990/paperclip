@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-28T02:50:18.207Z",
+  "generatedAt": "2026-11-28T03:06:56.660Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -565,7 +565,7 @@
         "tasks": 0,
         "routines": 2,
         "localSkills": 0,
-        "catalogSkills": 8,
+        "catalogSkills": 9,
         "externalSkillSources": 0
       },
       "rootAgentSlugs": [
@@ -587,6 +587,17 @@
         "client-delivery"
       ],
       "requiredSkills": [
+        {
+          "type": "catalog",
+          "ref": "change-request",
+          "agentSlugs": [
+            "analysis-lead",
+            "change-manager"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:product:change-request",
+          "catalogSkillKey": "paperclipai/optional/product/change-request"
+        },
         {
           "type": "catalog",
           "ref": "doc-maintenance",
@@ -692,8 +703,8 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 5132,
-          "sha256": "5cd7a19b19afaf3d986e915d56a00c1decd078125c07cf393e0dfcc6ab999cf3"
+          "sizeBytes": 5370,
+          "sha256": "826323979e696c800531ecd0634c8e43ce697f0f986eafedf4b06f2417bace5f"
         },
         {
           "path": "agents/account-lead/AGENTS.md",
@@ -704,8 +715,8 @@
         {
           "path": "agents/analysis-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 1447,
-          "sha256": "1e0e4f2cf181e361455212da0406c665ead7d35ba930c9f815ed91bf20b20586"
+          "sizeBytes": 1608,
+          "sha256": "60031c7b85bd3c95971e891ad641496809c003b4bd0343fbf9b23463e76b28bb"
         },
         {
           "path": "agents/app-dev-lead/AGENTS.md",
@@ -722,8 +733,8 @@
         {
           "path": "agents/change-manager/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 741,
-          "sha256": "b2a602c4fccf969f4db72d2667f3c519ef306585742a863b62b33930f84ee314"
+          "sizeBytes": 795,
+          "sha256": "d01c86e18caeeeb1e6cd0b27023bcd293fbcb20ec66bc1bd6bddac0d7a9502e7"
         },
         {
           "path": "agents/marketing-lead/AGENTS.md",
@@ -776,7 +787,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:7d56d56911a0ec0bfc7bc98a6b38739beafb2a3384ae0d2e075e02f795b858de"
+      "contentHash": "sha256:5adf84f410e67a39982b8d53d24c8fc08582e5cd25e8c2caf4d0ac22fe50e29b"
     }
   ]
 }

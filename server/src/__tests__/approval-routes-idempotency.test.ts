@@ -370,6 +370,52 @@ describe("approval routes idempotent retries", () => {
     );
   });
 
+  it("refuses a hand-filed secret_use approval", async () => {
+    const res = await request(await createAgentApp())
+      .post("/api/companies/company-1/approvals")
+      .send({ type: "secret_use", payload: { secretId: "secret-1" } });
+
+    expect(res.status, JSON.stringify(res.body)).toBe(422);
+    expect(mockApprovalService.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses a change request without its required fields", async () => {
+    const res = await request(await createAgentApp())
+      .post("/api/companies/company-1/approvals")
+      .send({ type: "change_request", payload: { title: "Add Zalo login" } });
+
+    expect(res.status, JSON.stringify(res.body)).toBe(422);
+    expect(res.body.details).toMatchObject({ code: "change_request_payload_invalid" });
+    expect(mockApprovalService.create).not.toHaveBeenCalled();
+  });
+
+  it("files a valid change request with its normalized payload", async () => {
+    mockApprovalService.create.mockImplementation(async (companyId: string, data: Record<string, unknown>) => ({
+      id: "approval-cr",
+      companyId,
+      ...data,
+      createdAt: new Date("2026-11-28T00:00:00.000Z"),
+    }));
+
+    const res = await request(await createAgentApp())
+      .post("/api/companies/company-1/approvals")
+      .send({
+        type: "change_request",
+        payload: {
+          title: "Add Zalo login",
+          summary: "Line one\\nLine two",
+          scopeImpact: "One new sign-in option.",
+          proposedDueDate: "2026-12-22",
+        },
+      });
+
+    expect([200, 201], JSON.stringify(res.body)).toContain(res.status);
+    expect(mockApprovalService.create).toHaveBeenCalledWith("company-1", expect.objectContaining({
+      type: "change_request",
+      payload: expect.objectContaining({ summary: "Line one\nLine two", proposedDueDate: "2026-12-22" }),
+    }));
+  });
+
   it("blocks status-only recovery runs from creating approvals", async () => {
     const res = await request(await createAgentApp({
       contextSnapshot: {

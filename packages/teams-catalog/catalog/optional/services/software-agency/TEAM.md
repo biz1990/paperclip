@@ -35,6 +35,7 @@ requiredSkills:
   - paperclipai/bundled/software-development/github-pr-workflow
   - paperclipai/bundled/quality/qa-acceptance
   - paperclipai/optional/quality/uat-acceptance
+  - paperclipai/optional/product/change-request
   - paperclipai/bundled/product/wireframe
   - paperclipai/bundled/docs/doc-maintenance
 ---
@@ -76,6 +77,7 @@ An optional team for an owner who runs a small software services company with AI
 - `github-pr-workflow` keeps application and systems changes reviewable.
 - `qa-acceptance` gives the UX team a structured pass or fail format with evidence.
 - `uat-acceptance` lets the UX lead and the UAT tester try each build in a real browser with Playwright, attach screenshots, and post a verdict against the client's description.
+- `change-request` gives the change manager one path for client changes: assess, file a `change_request` approval, then save a new requirements version. The analysis lead uses it to replan.
 - `wireframe` lets the UX lead sketch screens when a request is unclear.
 - `doc-maintenance` keeps client-facing docs aligned with what shipped.
 

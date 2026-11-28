@@ -870,6 +870,7 @@ export const APPROVAL_TYPES = [
   "budget_override_required",
   "request_board_approval",
   "secret_use",
+  "change_request",
 ] as const;
 export type ApprovalType = (typeof APPROVAL_TYPES)[number];
 
