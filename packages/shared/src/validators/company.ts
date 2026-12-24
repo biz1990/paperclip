@@ -44,6 +44,9 @@ export const updateCompanySchema = objectWithoutDefaults(
       budgetOwnerUserId: z.string().min(1).nullable().optional(),
       requireBoardApprovalForNewAgents: z.boolean().optional(),
       requireDecisionReasonForRejections: z.boolean().optional(),
+      // The compliance agent (an agent of this company). `null` turns the
+      // automatic compliance review off.
+      complianceReviewAgentId: z.string().uuid().nullable().optional(),
       interactionResolverGovernance: interactionResolverGovernanceSchema.optional(),
       feedbackDataSharingEnabled: z.boolean().optional(),
       feedbackDataSharingConsentAt: z.coerce.date().nullable().optional(),

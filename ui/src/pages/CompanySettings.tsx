@@ -16,6 +16,7 @@ import { cloudPortfolioManageUrl } from "../lib/cloudLinks";
 import { navigateTopLevel } from "@/lib/browserNavigation";
 import { companiesApi } from "../api/companies";
 import { accessApi } from "../api/access";
+import { agentsApi } from "../api/agents";
 import { assetsApi } from "../api/assets";
 import { describeError } from "@/api/errors";
 import { queryKeys } from "../lib/queryKeys";
@@ -134,6 +135,29 @@ export function CompanySettings() {
 
   async function saveBudgetOwner(budgetOwnerUserId: string | null) {
     const company = await companiesApi.update(selectedCompanyId!, { budgetOwnerUserId });
+    await queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
+    return company;
+  }
+
+  // Agents populate the compliance reviewer picker. Every new agent task gets
+  // a review stage for the chosen agent, so it checks the work against the
+  // requirements before the task can be done.
+  const agentsQuery = useQuery({
+    queryKey: queryKeys.agents.list(selectedCompanyId ?? ""),
+    queryFn: () => agentsApi.list(selectedCompanyId!),
+    enabled: !!selectedCompanyId,
+  });
+  const agentsView = useQueryView(agentsQuery);
+  const agentOptions = (agentsQuery.data ?? [])
+    .filter((agent) => agent.status !== "terminated")
+    .map((agent) => (
+      <option key={agent.id} value={agent.id}>
+        {agent.title ? `${agent.name} (${agent.title})` : agent.name}
+      </option>
+    ));
+
+  async function saveComplianceReviewAgent(complianceReviewAgentId: string | null) {
+    const company = await companiesApi.update(selectedCompanyId!, { complianceReviewAgentId });
     await queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
     return company;
   }
@@ -455,6 +479,18 @@ export function CompanySettings() {
             {describeError(decisionReasonMutation.error).body}
           </span>
         )}
+        {agentsView.kind === "error" ? <QueryErrorState error={agentsView.error} onRetry={agentsView.retry} /> : null}
+        <DecisionOwnerField
+          label="Compliance reviewer"
+          hint="Every new agent task gets a review stage for this agent. It checks the result against the requirements and sends the task back until it matches. Tasks of this agent and its reports are not reviewed."
+          testId="company-settings-compliance-reviewer"
+          unsetLabel="No compliance review"
+          savedUserId={selectedCompany.complianceReviewAgentId ?? null}
+          memberOptions={agentOptions}
+          membersLoading={agentsQuery.isLoading}
+          fallbackError="Couldn't save the compliance reviewer."
+          save={saveComplianceReviewAgent}
+        />
       </div>
 
       {/* Interaction governance. Held to the form column like the sections

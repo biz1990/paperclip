@@ -34,6 +34,10 @@ export const companies = pgTable(
     requireDecisionReasonForRejections: boolean("require_decision_reason_for_rejections")
       .notNull()
       .default(false),
+    // The agent that checks every agent task against the client's or the
+    // manager's requirements before it can be done. A review stage with this
+    // agent is added to each new agent task. Null turns the check off.
+    complianceReviewAgentId: uuid("compliance_review_agent_id"),
     interactionResolverGovernance: jsonb("interaction_resolver_governance")
       .$type<InteractionResolverGovernance>()
       .notNull()

@@ -131,6 +131,7 @@ export function companyService(db: Db, _budgetHooks: BudgetServiceHooks = {}) {
     budgetOwnerUserId: companies.budgetOwnerUserId,
     requireBoardApprovalForNewAgents: companies.requireBoardApprovalForNewAgents,
     requireDecisionReasonForRejections: companies.requireDecisionReasonForRejections,
+    complianceReviewAgentId: companies.complianceReviewAgentId,
     interactionResolverGovernance: companies.interactionResolverGovernance,
     feedbackDataSharingEnabled: companies.feedbackDataSharingEnabled,
     feedbackDataSharingConsentAt: companies.feedbackDataSharingConsentAt,
