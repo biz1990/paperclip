@@ -262,6 +262,18 @@ PATCH /api/issues/{issueId}
 
 The runtime reassigns to the original executor automatically.
 
+## Company Compliance Review
+
+A company can name one agent as its compliance reviewer in Company settings (`complianceReviewAgentId`). Then Paperclip adds a review stage for that agent to every new agent task:
+
+- The stage goes after the other review stages and before the first approval stage, so department reviews run first and the board signs off last.
+- A task created without an agent gets the stage when an agent is assigned, if the task is not already in a review workflow.
+- Tasks assigned to the compliance agent, or to an agent that reports to it, get no compliance stage.
+- An agent cannot remove the stage. The request fails with `422` and `details.code` `compliance_review_required`. A board user can remove it.
+- Set `complianceReviewAgentId` to `null` to stop adding the stage. Existing tasks keep their policy.
+
+The stage works like any review stage: the reviewer approves with `done`, or sends the task back to the executor with a comment.
+
 ## UI
 
 ### New Issue Dialog
