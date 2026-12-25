@@ -1,6 +1,6 @@
 ---
 name: Software Agency
-description: Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management.
+description: Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management, and an independent compliance team checks every result against the requirements.
 schema: agentcompanies/v1
 slug: software-agency
 category: services
@@ -16,6 +16,8 @@ includes:
   - agents/ux-lead/AGENTS.md
   - agents/uat-tester/AGENTS.md
   - agents/change-manager/AGENTS.md
+  - agents/compliance-lead/AGENTS.md
+  - agents/compliance-reviewer/AGENTS.md
   - projects/client-delivery/PROJECT.md
 defaultInstall: false
 recommendedForCompanyTypes:
@@ -28,6 +30,7 @@ tags:
   - requirements
   - uat
   - change-requests
+  - compliance
 requiredSkills:
   - paperclipai/bundled/paperclip-operations/task-planning
   - paperclipai/bundled/paperclip-operations/issue-triage
@@ -42,13 +45,14 @@ requiredSkills:
   - paperclipai/optional/quality/test-strategy
   - paperclipai/optional/product/ui-implementation
   - paperclipai/optional/devops/deployment-runbook
+  - paperclipai/optional/quality/requirement-compliance
   - paperclipai/bundled/product/wireframe
   - paperclipai/bundled/docs/doc-maintenance
 ---
 
 # Software Agency
 
-An optional team for an owner who runs a small software services company with AI agents and takes programming work from partners. The human owner is the operations director on the board. Every department head reports up to the analysis lead, who answers to the board.
+An optional team for an owner who runs a small software services company with AI agents and takes programming work from partners. The human owner is the operations director on the board. Every department head reports up to the analysis lead, who answers to the board. The compliance lead reports straight to the board, so its checks stay independent of delivery.
 
 ## Contents
 
@@ -62,8 +66,10 @@ An optional team for an owner who runs a small software services company with AI
 - `ux-lead`: head of user experience. Owns UX quality and user acceptance against the client's description.
 - `uat-tester`: tries each build as the client would, and files feedback with evidence.
 - `change-manager`: head of change management. Assesses mid-project requests to add, remove, or change features or UI.
+- `compliance-lead`: head of compliance. Reports to the board. Checks every finished task against what the client or the manager asked for, and sends it back until it matches.
+- `compliance-reviewer`: checks tasks the compliance lead hands over and writes the compliance matrix.
 - `client-delivery` project: the backlog that holds client work.
-- `weekly-delivery-review` and `weekly-pipeline-review` routines: recurring status for the board.
+- `weekly-delivery-review`, `weekly-pipeline-review`, and `weekly-compliance-review` routines: recurring status for the board.
 
 ## Working rules every agent follows
 
@@ -74,6 +80,7 @@ An optional team for an owner who runs a small software services company with AI
 - Agents never hold or ask for passwords, API keys, or client account credentials in comments. Any action on an important account (production deploy, a client's live account, money, a message to the client) needs a board approval first. Mark each such credential in Secrets with "Require approval per agent use", so every agent run asks the board before it can read it.
 - The UX team checks every deliverable against the client's description before QA hand-off and the board's final approval.
 - A client change in the middle of a project goes to the change manager, never straight to a developer.
+- Set the compliance lead as "Compliance reviewer" in Company settings after install. Paperclip then adds a compliance review stage to every new agent task. A finished task goes to the compliance lead, who approves it or sends it back to the executor with the requirement IDs that are not met. After two send-backs the compliance lead asks the board to decide. No deliverable goes to the client before it passes.
 - Write updates for the board in Vietnamese unless the board asks for another language.
 
 ## Skill rationale
@@ -88,6 +95,7 @@ An optional team for an owner who runs a small software services company with AI
 - `deployment-runbook` and `security-review` let the systems lead ship to a client's servers with a backup, a rollback, and board approval for production.
 - `ui-implementation` gives the developer and the UX team responsive, accessible (WCAG 2.2 AA) screens that fit Vietnamese text.
 - `wireframe` lets the UX lead sketch screens when a request is unclear.
+- `requirement-compliance` gives the compliance team one way to check a result: trace each requirement to evidence in a `compliance` matrix, approve or send back in the review stage, route unclear requirements and new wishes, and escalate to the board.
 - `doc-maintenance` keeps client-facing docs aligned with what shipped.
 
 ## Migration notes

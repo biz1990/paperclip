@@ -113,6 +113,8 @@ describe("shipped teams catalog", () => {
       "software-agency/ux-lead": { role: "designer", reportsTo: "analysis-lead", skills: ["qa-acceptance", "uat-acceptance", "wireframe", "task-planning", "ui-implementation"] },
       "software-agency/uat-tester": { role: "qa", reportsTo: "ux-lead", skills: ["qa-acceptance", "uat-acceptance", "ui-implementation"] },
       "software-agency/change-manager": { role: "pm", reportsTo: "analysis-lead", skills: ["change-request", "task-planning", "issue-triage", "summarize-status"] },
+      "software-agency/compliance-lead": { role: "qa", reportsTo: null, skills: ["requirement-compliance", "uat-acceptance", "summarize-status"] },
+      "software-agency/compliance-reviewer": { role: "qa", reportsTo: "compliance-lead", skills: ["requirement-compliance", "uat-acceptance"] },
     };
     const observed: Record<string, unknown> = {};
     for (const team of catalogTeams) {

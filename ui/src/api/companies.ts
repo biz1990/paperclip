@@ -110,6 +110,7 @@ export const companiesApi = {
         | "budgetOwnerUserId"
         | "requireBoardApprovalForNewAgents"
         | "requireDecisionReasonForRejections"
+        | "complianceReviewAgentId"
         | "interactionResolverGovernance"
         | "feedbackDataSharingEnabled"
         | "logoAssetId"

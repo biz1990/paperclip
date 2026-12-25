@@ -26,6 +26,7 @@ const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/product/change-request",
   "paperclipai/optional/product/design-critique",
   "paperclipai/optional/product/ui-implementation",
+  "paperclipai/optional/quality/requirement-compliance",
   "paperclipai/optional/quality/test-strategy",
   "paperclipai/optional/quality/uat-acceptance",
   "paperclipai/optional/research/last30days",

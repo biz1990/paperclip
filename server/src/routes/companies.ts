@@ -35,6 +35,7 @@ import {
   type CompanyImportTransferStatus,
 } from "@paperclipai/shared/company-import-transfer";
 import { badRequest, conflict, forbidden, notFound, unprocessable } from "../errors.js";
+import { complianceReviewService } from "../services/compliance-review.js";
 import { authorizationDeniedDetails, issueReadSqlCondition } from "../services/authorization.js";
 import { PORTABLE_ZIP_UPLOAD_LIMIT_BYTES } from "../http/body-limits.js";
 import { logger } from "../middleware/logger.js";
@@ -1287,6 +1288,11 @@ export function companyRoutes(db: Db, storage?: StorageService, options?: Compan
       if (membership?.status !== "active") {
         throw unprocessable("Budget owner must be an active member of this company");
       }
+    }
+    // Each new agent task gets a review stage for this agent, so it must be an
+    // active agent of the same company.
+    if (typeof body.complianceReviewAgentId === "string") {
+      await complianceReviewService(db).assertValidComplianceAgent(companyId, body.complianceReviewAgentId);
     }
 
     if (req.actor.type !== "agent") {

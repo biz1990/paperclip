@@ -1,0 +1,1 @@
+ALTER TABLE "companies" ADD COLUMN "compliance_review_agent_id" uuid;

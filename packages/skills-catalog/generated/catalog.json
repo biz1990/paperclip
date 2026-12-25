@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/skills-catalog",
   "packageVersion": "0.3.1",
-  "generatedAt": "2026-11-28T05:31:34.333Z",
+  "generatedAt": "2026-12-24T01:52:25.053Z",
   "skills": [
     {
       "id": "paperclipai:bundled:docs:doc-maintenance",
@@ -696,6 +696,42 @@
         }
       ],
       "contentHash": "sha256:ea74ed4b1f79d5fed183d790473cfe7e9903889e80fec17cba98d87054f86166"
+    },
+    {
+      "id": "paperclipai:optional:quality:requirement-compliance",
+      "key": "paperclipai/optional/quality/requirement-compliance",
+      "kind": "optional",
+      "category": "quality",
+      "slug": "requirement-compliance",
+      "name": "requirement-compliance",
+      "description": "Check a finished task against what the client or manager asked for before it can be done. Trace every requirement to evidence, give a pass or send-back verdict in the review stage, route gaps to the right owner, and escalate to the board after repeated send-backs.",
+      "path": "catalog/optional/quality/requirement-compliance",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "qa",
+        "pm",
+        "general"
+      ],
+      "requires": [],
+      "tags": [
+        "compliance",
+        "requirements",
+        "traceability",
+        "review",
+        "client-delivery"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 8353,
+          "sha256": "cb05e8dc4ef5a108edb64becdf418ca53683a23a9ab982ba35e75bfb592be2c4"
+        }
+      ],
+      "contentHash": "sha256:b2ef3271a58acf2b14b6b8d2f3b7e919234c3eb888ff678fff12b626a5e13c87"
     },
     {
       "id": "paperclipai:optional:quality:test-strategy",

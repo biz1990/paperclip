@@ -378,6 +378,7 @@ import {
   createCompanySearchRateLimiter,
   type CompanySearchRateLimiter,
 } from "../services/company-search-rate-limit.js";
+import { complianceReviewService } from "../services/compliance-review.js";
 import {
   applyIssueExecutionPolicyTransition,
   normalizeIssueExecutionPolicy,
@@ -3679,6 +3680,7 @@ export function issueRoutes(
 ) {
   const router = Router();
   const svc = issueService(db);
+  const complianceReview = complianceReviewService(db);
   const runRedactions = createRunSecretRedactionRegistry(db);
   const access = accessService(db);
   const secretProposals = createSecretProposalsService(db);
@@ -4294,8 +4296,18 @@ export function issueRoutes(
     companyId: string,
     projectId: string | null,
     requestedPolicy: unknown,
+    assigneeAgentId: string | null,
   ) {
-    const policy = normalizeIssueExecutionPolicy(requestedPolicy);
+    // Every new agent task gets the company's compliance review, whoever
+    // creates it (a manager on the board or an agent).
+    const policy = await complianceReview.policyForNewIssue({
+      companyId,
+      complianceAgentId: assigneeAgentId
+        ? (await companiesSvc.getById(companyId))?.complianceReviewAgentId
+        : null,
+      assigneeAgentId,
+      policy: normalizeIssueExecutionPolicy(requestedPolicy),
+    });
     if (req.actor.type !== "agent") return policy;
     const trust = await resolveAgentTrustForIssue(
       { agentId: req.actor.agentId, runId: req.actor.runId },
@@ -13439,6 +13451,7 @@ export function issueRoutes(
           companyId,
           createAssignmentScope.projectId,
           createBody.executionPolicy,
+          createBody.assigneeAgentId ?? null,
         ),
         actor.actorType,
       );
@@ -13843,6 +13856,7 @@ export function issueRoutes(
           parent.companyId,
           childAssignmentScope.projectId,
           createBody.executionPolicy,
+          createBody.assigneeAgentId ?? null,
         ),
         actor.actorType,
       );
@@ -15355,10 +15369,35 @@ export function issueRoutes(
       const previousExecutionPolicy = normalizeIssueExecutionPolicy(
         existing.executionPolicy ?? null,
       );
-      const nextExecutionPolicy =
+      let nextExecutionPolicy =
         updateFields.executionPolicy !== undefined
           ? (updateFields.executionPolicy as NormalizedExecutionPolicy | null)
           : previousExecutionPolicy;
+      {
+        // Keep the company's compliance review on agent tasks: an agent may
+        // not drop it, and a task that gets an agent later picks it up.
+        const existingExecutionState = parseIssueExecutionState(existing.executionState ?? null);
+        const compliancePolicy = await complianceReview.policyForUpdate({
+          companyId: existing.companyId,
+          complianceAgentId: (await companiesSvc.getById(existing.companyId))?.complianceReviewAgentId,
+          actorIsAgent: req.actor.type === "agent",
+          previousPolicy: previousExecutionPolicy,
+          nextPolicy: nextExecutionPolicy,
+          policyExplicitlyChanged: req.body.executionPolicy !== undefined,
+          assigneeAgentId:
+            normalizedAssigneeAgentId !== undefined
+              ? normalizedAssigneeAgentId
+              : existing.assigneeAgentId,
+          inReviewWorkflow:
+            ["in_review", "done", "cancelled"].includes(existing.status)
+            || existingExecutionState?.status === "pending"
+            || existingExecutionState?.status === "changes_requested",
+        });
+        if (compliancePolicy !== nextExecutionPolicy) {
+          updateFields.executionPolicy = compliancePolicy;
+          nextExecutionPolicy = compliancePolicy as NormalizedExecutionPolicy | null;
+        }
+      }
       if (normalizedAssigneeAgentId !== undefined) {
         updateFields.assigneeAgentId = normalizedAssigneeAgentId;
       }

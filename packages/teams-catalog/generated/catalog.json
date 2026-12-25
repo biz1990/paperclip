@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-28T05:31:48.956Z",
+  "generatedAt": "2026-12-24T01:52:29.203Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -542,7 +542,7 @@
       "category": "services",
       "slug": "software-agency",
       "name": "Software Agency",
-      "description": "Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management.",
+      "description": "Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management, and an independent compliance team checks every result against the requirements.",
       "path": "catalog/optional/services/software-agency",
       "entrypoint": "TEAM.md",
       "schema": "agentcompanies/v1",
@@ -557,15 +557,16 @@
         "client-delivery",
         "requirements",
         "uat",
-        "change-requests"
+        "change-requests",
+        "compliance"
       ],
       "counts": {
-        "agents": 10,
+        "agents": 12,
         "projects": 1,
         "tasks": 0,
-        "routines": 2,
+        "routines": 3,
         "localSkills": 0,
-        "catalogSkills": 15,
+        "catalogSkills": 16,
         "externalSkillSources": 0
       },
       "rootAgentSlugs": [
@@ -577,6 +578,8 @@
         "app-dev-lead",
         "app-developer",
         "change-manager",
+        "compliance-lead",
+        "compliance-reviewer",
         "marketing-lead",
         "sales-lead",
         "systems-lead",
@@ -678,6 +681,17 @@
         },
         {
           "type": "catalog",
+          "ref": "requirement-compliance",
+          "agentSlugs": [
+            "compliance-lead",
+            "compliance-reviewer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:quality:requirement-compliance",
+          "catalogSkillKey": "paperclipai/optional/quality/requirement-compliance"
+        },
+        {
+          "type": "catalog",
           "ref": "security-review",
           "agentSlugs": [
             "app-dev-lead",
@@ -694,6 +708,7 @@
             "account-lead",
             "analysis-lead",
             "change-manager",
+            "compliance-lead",
             "marketing-lead",
             "sales-lead"
           ],
@@ -733,6 +748,8 @@
           "type": "catalog",
           "ref": "uat-acceptance",
           "agentSlugs": [
+            "compliance-lead",
+            "compliance-reviewer",
             "uat-tester",
             "ux-lead"
           ],
@@ -769,20 +786,20 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 6158,
-          "sha256": "388f9b02e498b3f531afeb126e3b64c377802814f5b460b2a56f035bae9eb15f"
+          "sizeBytes": 7457,
+          "sha256": "23e3e41adf8441b095049fc2767920ee4c58c35f645e647a5d20af344d13122b"
         },
         {
           "path": "agents/account-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 596,
-          "sha256": "553fbb923e8ec899437031b93e2a4a6fbe3188832681a5ee2a6691fa771c6968"
+          "sizeBytes": 742,
+          "sha256": "d545bafc7d25b042bf72a980bf4fcd962eff4ee6ca6b0eed84ec8ff48719c38b"
         },
         {
           "path": "agents/analysis-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 1608,
-          "sha256": "60031c7b85bd3c95971e891ad641496809c003b4bd0343fbf9b23463e76b28bb"
+          "sizeBytes": 2118,
+          "sha256": "ade343db18997ba5b3b0374a20d751e38c84eda7be30546a3f1d52d55cc12dee"
         },
         {
           "path": "agents/app-dev-lead/AGENTS.md",
@@ -801,6 +818,18 @@
           "kind": "agent",
           "sizeBytes": 795,
           "sha256": "d01c86e18caeeeb1e6cd0b27023bcd293fbcb20ec66bc1bd6bddac0d7a9502e7"
+        },
+        {
+          "path": "agents/compliance-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1801,
+          "sha256": "b77ce91c22b640356e07252fd556faf3a049f1a2b8ee772d47c0b56dd83ab9eb"
+        },
+        {
+          "path": "agents/compliance-reviewer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 940,
+          "sha256": "405c2267a363dd2e38cf729a0041ef71cca69817209ab7b721eaf9ce5ca990af"
         },
         {
           "path": "agents/marketing-lead/AGENTS.md",
@@ -839,6 +868,12 @@
           "sha256": "e6dc76abc77f0e3dbebc299c7ed19ce1ef099bc979bc5b9b000b02cd7d058f20"
         },
         {
+          "path": "projects/client-delivery/tasks/weekly-compliance-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 395,
+          "sha256": "db2c8fefb15751035af17efc22a90cbd5bf0c4e00a43931442c2678e2808127e"
+        },
+        {
           "path": "projects/client-delivery/tasks/weekly-delivery-review/TASK.md",
           "kind": "task",
           "sizeBytes": 309,
@@ -853,7 +888,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:a763c4058274bda6263eb37b81c2f0669d8462fc966dd6c087bea66d3cf32833"
+      "contentHash": "sha256:a009dc9900057a697b1ef7736d69c98952ab882c09b3f11c79fad619a7967793"
     }
   ]
 }

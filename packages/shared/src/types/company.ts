@@ -49,6 +49,11 @@ export interface Company {
    * means false (older snapshots and fixtures predate the setting).
    */
   requireDecisionReasonForRejections?: boolean;
+  /**
+   * The agent that checks each agent task against its requirements before the
+   * task can be done. Absent or null means no compliance review.
+   */
+  complianceReviewAgentId?: string | null;
   interactionResolverGovernance: InteractionResolverGovernance;
   feedbackDataSharingEnabled: boolean;
   feedbackDataSharingConsentAt: Date | null;
