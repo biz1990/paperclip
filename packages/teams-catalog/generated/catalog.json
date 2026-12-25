@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-12-24T01:52:29.203Z",
+  "generatedAt": "2026-12-25T05:01:31.044Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -542,7 +542,7 @@
       "category": "services",
       "slug": "software-agency",
       "name": "Software Agency",
-      "description": "Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management, and an independent compliance team checks every result against the requirements.",
+      "description": "Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, media production, or change management, and an independent compliance team checks every result against the requirements.",
       "path": "catalog/optional/services/software-agency",
       "entrypoint": "TEAM.md",
       "schema": "agentcompanies/v1",
@@ -558,15 +558,16 @@
         "requirements",
         "uat",
         "change-requests",
-        "compliance"
+        "compliance",
+        "media-production"
       ],
       "counts": {
-        "agents": 12,
+        "agents": 14,
         "projects": 1,
         "tasks": 0,
         "routines": 3,
         "localSkills": 0,
-        "catalogSkills": 16,
+        "catalogSkills": 19,
         "externalSkillSources": 0
       },
       "rootAgentSlugs": [
@@ -581,10 +582,12 @@
         "compliance-lead",
         "compliance-reviewer",
         "marketing-lead",
+        "media-lead",
         "sales-lead",
         "systems-lead",
         "uat-tester",
-        "ux-lead"
+        "ux-lead",
+        "video-producer"
       ],
       "projectSlugs": [
         "client-delivery"
@@ -670,6 +673,28 @@
         },
         {
           "type": "catalog",
+          "ref": "media-rights-check",
+          "agentSlugs": [
+            "media-lead",
+            "video-producer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:content:media-rights-check",
+          "catalogSkillKey": "paperclipai/optional/content/media-rights-check"
+        },
+        {
+          "type": "catalog",
+          "ref": "product-video",
+          "agentSlugs": [
+            "media-lead",
+            "video-producer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:content:product-video",
+          "catalogSkillKey": "paperclipai/optional/content/product-video"
+        },
+        {
+          "type": "catalog",
           "ref": "qa-acceptance",
           "agentSlugs": [
             "uat-tester",
@@ -710,6 +735,7 @@
             "change-manager",
             "compliance-lead",
             "marketing-lead",
+            "media-lead",
             "sales-lead"
           ],
           "resolved": true,
@@ -725,6 +751,7 @@
             "app-dev-lead",
             "change-manager",
             "marketing-lead",
+            "media-lead",
             "sales-lead",
             "systems-lead",
             "ux-lead"
@@ -771,6 +798,17 @@
         },
         {
           "type": "catalog",
+          "ref": "video-restyle",
+          "agentSlugs": [
+            "media-lead",
+            "video-producer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:content:video-restyle",
+          "catalogSkillKey": "paperclipai/optional/content/video-restyle"
+        },
+        {
+          "type": "catalog",
           "ref": "wireframe",
           "agentSlugs": [
             "ux-lead"
@@ -786,8 +824,8 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 7457,
-          "sha256": "23e3e41adf8441b095049fc2767920ee4c58c35f645e647a5d20af344d13122b"
+          "sizeBytes": 8201,
+          "sha256": "51ae7adcae1cfd798f1487697d758e2aaf2d2dcb2506a1268aa5b7c47906606f"
         },
         {
           "path": "agents/account-lead/AGENTS.md",
@@ -798,8 +836,8 @@
         {
           "path": "agents/analysis-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 2118,
-          "sha256": "ade343db18997ba5b3b0374a20d751e38c84eda7be30546a3f1d52d55cc12dee"
+          "sizeBytes": 2259,
+          "sha256": "d5631f09da743ce4ec5ef2c6b160b98d8066b167b3f083f35ddfb58bebbc10d3"
         },
         {
           "path": "agents/app-dev-lead/AGENTS.md",
@@ -834,8 +872,14 @@
         {
           "path": "agents/marketing-lead/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 476,
-          "sha256": "380bf57b55cf32724b472262ffdf7b23257635690843ebecbad1a604619bcf10"
+          "sizeBytes": 606,
+          "sha256": "5e9cebe0de4bc4077d76ffcabe96cec31272df5eb54ce63b2fdabef60a1f4d7f"
+        },
+        {
+          "path": "agents/media-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1673,
+          "sha256": "bcab04133d9ac9602ad061eeef4892d6108a7e69a4d1c919e0722a3284935b61"
         },
         {
           "path": "agents/sales-lead/AGENTS.md",
@@ -860,6 +904,12 @@
           "kind": "agent",
           "sizeBytes": 777,
           "sha256": "100c2f0d5e6d4457919769271cf1671448b1988b83e64ebae386572194a80b95"
+        },
+        {
+          "path": "agents/video-producer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1193,
+          "sha256": "973659e692e36c5e75a879248c1ee212585337975a2afe7f445a0334cf1006c9"
         },
         {
           "path": "projects/client-delivery/PROJECT.md",
@@ -888,7 +938,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:a009dc9900057a697b1ef7736d69c98952ab882c09b3f11c79fad619a7967793"
+      "contentHash": "sha256:08350f51fed2b5384f2b1e7f5ceb08e6bee20f39e0e326172d389cba1733afcf"
     }
   ]
 }

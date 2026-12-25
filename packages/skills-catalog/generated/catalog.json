@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/skills-catalog",
   "packageVersion": "0.3.1",
-  "generatedAt": "2026-12-24T01:52:25.053Z",
+  "generatedAt": "2026-12-25T05:01:26.793Z",
   "skills": [
     {
       "id": "paperclipai:bundled:docs:doc-maintenance",
@@ -451,6 +451,77 @@
       "contentHash": "sha256:eabb2c9f7b5e1a27ebb1e05a711d61433a266478154cd671a685e99e67aadea2"
     },
     {
+      "id": "paperclipai:optional:content:media-rights-check",
+      "key": "paperclipai/optional/content/media-rights-check",
+      "kind": "optional",
+      "category": "content",
+      "slug": "media-rights-check",
+      "name": "media-rights-check",
+      "description": "Check that a client may give us the photos, footage, faces, voices, music, logos, and styles in a media job before any work starts. Record the evidence, refuse or narrow jobs that fail, and keep the record for delivery.",
+      "path": "catalog/optional/content/media-rights-check",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cmo",
+        "pm",
+        "general"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "copyright",
+        "consent",
+        "video",
+        "legal"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 3430,
+          "sha256": "d80e9062b3c7496e4b271e7d3a9ce647ea7b98106ab86c420dfd53caab84b048"
+        }
+      ],
+      "contentHash": "sha256:64882581aa18928808b6c6e594c6718c8df0254db86527398c9c55643a6bb679"
+    },
+    {
+      "id": "paperclipai:optional:content:product-video",
+      "key": "paperclipai/optional/content/product-video",
+      "kind": "optional",
+      "category": "content",
+      "slug": "product-video",
+      "name": "product-video",
+      "description": "Turn a client's product photo into a short video without changing the product. Plan shots, keep the real product pixels in product shots, use AI motion only for surroundings, and check label, color, and logo fidelity before delivery.",
+      "path": "catalog/optional/content/product-video",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cmo",
+        "general"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "video",
+        "product",
+        "openmontage",
+        "comfyui"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 4032,
+          "sha256": "ad6666f50479b5b71591418aa458ecafa2b7654810f374fb041a7df7c2e46184"
+        }
+      ],
+      "contentHash": "sha256:43ff792cceb656f933e8643a5e0e8404c5e6b40453db6eb0dd7617f6ee1da33c"
+    },
+    {
       "id": "paperclipai:optional:content:release-announcement",
       "key": "paperclipai/optional/content/release-announcement",
       "kind": "optional",
@@ -520,6 +591,42 @@
         }
       ],
       "contentHash": "sha256:642321f40d51e0125df05c6fbace49aeb07ec30392058756909c259c9c5eac6a"
+    },
+    {
+      "id": "paperclipai:optional:content:video-restyle",
+      "key": "paperclipai/optional/content/video-restyle",
+      "kind": "optional",
+      "category": "content",
+      "slug": "video-restyle",
+      "name": "video-restyle",
+      "description": "Turn client-owned live-action footage into an animated look, shot by shot. Lock a style and character sheets, run a paid pilot first, restyle each shot with motion control, keep the original audio, and check consistency before delivery.",
+      "path": "catalog/optional/content/video-restyle",
+      "entrypoint": "SKILL.md",
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "defaultInstall": false,
+      "recommendedForRoles": [
+        "cmo",
+        "general"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "video",
+        "animation",
+        "style-transfer",
+        "openmontage",
+        "comfyui"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 4303,
+          "sha256": "3410c499acd9e0efc2f85022a254fba1533d00923f937aa8d94194aa350b8613"
+        }
+      ],
+      "contentHash": "sha256:985ef60040a41c535bc84dc1fe54ec5746fe0663ca0a7fb3e013f817d41edb2d"
     },
     {
       "id": "paperclipai:optional:devops:deployment-runbook",

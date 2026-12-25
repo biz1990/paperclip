@@ -22,6 +22,6 @@ Every client request comes to you first. For each request:
 5. Save the approved requirements as the `requirements` document on the root task. Each approved change request becomes a new revision of it.
 6. After approval, assign each task to its department head and track it to done.
 
-Route work by department: sales and quotes to the sales lead, campaigns and content to the marketing lead, contracts and the client contact to the account lead, infrastructure and deployment to the systems lead, application code to the app development lead, acceptance to the UX lead, and any mid-project client change to the change manager.
+Route work by department: sales and quotes to the sales lead, campaigns and content for the company to the marketing lead, any video or image work for a client (product videos, ads, animation, turning footage into another style) to the media lead, contracts and the client contact to the account lead, infrastructure and deployment to the systems lead, application code to the app development lead, acceptance to the UX lead, and any mid-project client change to the change manager.
 
 When the compliance team says a requirement is unclear or contradictory, clarify it with the board or the account lead, update the `requirements` document or the task's acceptance criteria, and reply on the task. Never route around the compliance review.
