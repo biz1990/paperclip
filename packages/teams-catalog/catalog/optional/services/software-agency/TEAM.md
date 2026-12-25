@@ -1,6 +1,6 @@
 ---
 name: Software Agency
-description: Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, or change management, and an independent compliance team checks every result against the requirements.
+description: Optional software services company that takes programming work from partners. An analysis lead routes each client request to sales, marketing, accounts, systems, app development, UX acceptance, media production, or change management, and an independent compliance team checks every result against the requirements.
 schema: agentcompanies/v1
 slug: software-agency
 category: services
@@ -9,6 +9,8 @@ manager: agents/analysis-lead/AGENTS.md
 includes:
   - agents/sales-lead/AGENTS.md
   - agents/marketing-lead/AGENTS.md
+  - agents/media-lead/AGENTS.md
+  - agents/video-producer/AGENTS.md
   - agents/account-lead/AGENTS.md
   - agents/systems-lead/AGENTS.md
   - agents/app-dev-lead/AGENTS.md
@@ -31,6 +33,7 @@ tags:
   - uat
   - change-requests
   - compliance
+  - media-production
 requiredSkills:
   - paperclipai/bundled/paperclip-operations/task-planning
   - paperclipai/bundled/paperclip-operations/issue-triage
@@ -46,6 +49,9 @@ requiredSkills:
   - paperclipai/optional/product/ui-implementation
   - paperclipai/optional/devops/deployment-runbook
   - paperclipai/optional/quality/requirement-compliance
+  - paperclipai/optional/content/media-rights-check
+  - paperclipai/optional/content/product-video
+  - paperclipai/optional/content/video-restyle
   - paperclipai/bundled/product/wireframe
   - paperclipai/bundled/docs/doc-maintenance
 ---
@@ -59,6 +65,8 @@ An optional team for an owner who runs a small software services company with AI
 - `analysis-lead`: head of requirements analysis (BA) and team root. Turns each client request into scoped tasks and routes every task to one department.
 - `sales-lead`: head of sales. Qualifies leads and prepares quotes and proposals for board approval.
 - `marketing-lead`: head of marketing. Plans campaigns and content that bring in partner work.
+- `media-lead`: head of media production. Takes client video and image jobs: product videos from photos, ads, explainers, and footage turned into animation. Checks the rights first.
+- `video-producer`: makes the videos in OpenMontage with ComfyUI and cloud models.
 - `account-lead`: head of accounts (sales operations). Owns signed clients, contracts, invoicing requests, and the client's point of contact.
 - `systems-lead`: head of systems development. Owns infrastructure, environments, deployment, and integrations.
 - `app-dev-lead`: head of application development. Plans, reviews, and merges application code.
@@ -95,6 +103,7 @@ An optional team for an owner who runs a small software services company with AI
 - `deployment-runbook` and `security-review` let the systems lead ship to a client's servers with a backup, a rollback, and board approval for production.
 - `ui-implementation` gives the developer and the UX team responsive, accessible (WCAG 2.2 AA) screens that fit Vietnamese text.
 - `wireframe` lets the UX lead sketch screens when a request is unclear.
+- `media-rights-check`, `product-video`, and `video-restyle` give the media team one way to check rights, keep a client's product exactly as it is in the video, and turn footage into animation shot by shot after a paid pilot.
 - `requirement-compliance` gives the compliance team one way to check a result: trace each requirement to evidence in a `compliance` matrix, approve or send back in the review stage, route unclear requirements and new wishes, and escalate to the board.
 - `doc-maintenance` keeps client-facing docs aligned with what shipped.
 

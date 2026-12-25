@@ -114,6 +114,8 @@ describe("shipped teams catalog", () => {
       "software-agency/uat-tester": { role: "qa", reportsTo: "ux-lead", skills: ["qa-acceptance", "uat-acceptance", "ui-implementation"] },
       "software-agency/change-manager": { role: "pm", reportsTo: "analysis-lead", skills: ["change-request", "task-planning", "issue-triage", "summarize-status"] },
       "software-agency/compliance-lead": { role: "qa", reportsTo: null, skills: ["requirement-compliance", "uat-acceptance", "summarize-status"] },
+      "software-agency/media-lead": { role: "cmo", reportsTo: "analysis-lead", skills: ["media-rights-check", "product-video", "video-restyle", "task-planning", "summarize-status"] },
+      "software-agency/video-producer": { role: "designer", reportsTo: "media-lead", skills: ["product-video", "video-restyle", "media-rights-check"] },
       "software-agency/compliance-reviewer": { role: "qa", reportsTo: "compliance-lead", skills: ["requirement-compliance", "uat-acceptance"] },
     };
     const observed: Record<string, unknown> = {};
